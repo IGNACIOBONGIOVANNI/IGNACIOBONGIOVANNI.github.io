@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ignacio Facundo Bongiovanni | Sistemas, soporte e infraestructura</title>
-<meta name="description" content="Técnico en Informática y estudiante de Análisis Funcional de Sistemas en San Justo, Santa Fe. Soporte, redes, infraestructura y desarrollo de software.">
+<title>Ignacio Facundo Bongiovanni | Sistemas, infraestructura y programación</title>
+<meta name="description" content="Técnico en Informática y estudiante de Análisis Funcional de Sistemas en San Justo, Santa Fe. Soporte, infraestructura y desarrollo de software con .NET, React y PostgreSQL.">
 <link rel="canonical" href="https://ignaciobongiovanni.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ignaciobongiovanni.github.io/">
-<meta property="og:title" content="Ignacio Facundo Bongiovanni | Sistemas, soporte e infraestructura">
-<meta property="og:description" content="Técnico en Informática y estudiante de Análisis Funcional de Sistemas. Soporte, redes, infraestructura y desarrollo de software.">
+<meta property="og:title" content="Ignacio Facundo Bongiovanni | Sistemas, infraestructura y programación">
+<meta property="og:description" content="Mantengo sistemas funcionando y programo los que faltan. Soporte, infraestructura y desarrollo de software con .NET, React y PostgreSQL.">
 <meta property="og:image" content="https://ignaciobongiovanni.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,6 +18,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");</script>
 <style>
 @font-face {
   font-family: "Archivo";
@@ -32,17 +33,23 @@
   --paper: #FBFCFA;
   --field: #EEF2EA;
   --rule: #D8DED3;
+  --plan: #B4C2B0;
   --ink: #1F2A24;
   --muted: #56635A;
   --crop: #2E6B47;
   --crop-deep: #24563A;
   --crop-soft: #DCE8DD;
+  --code-bg: #1F2A24;
+  --code-fg: #E3EAE1;
+  --code-dim: #8A9C90;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
   --measure: 66ch;
   --wrap: 70rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -84,6 +91,7 @@ img { max-width: 100%; height: auto; display: block; }
   transition: border-color 0.2s;
 }
 .top.scrolled { border-bottom-color: var(--rule); }
+.has-mini .top.scrolled { border-bottom-color: transparent; }
 .top .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 4rem; }
 .brand {
   font-weight: 700; font-stretch: 112%; color: var(--ink); text-decoration: none;
@@ -101,6 +109,19 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 
+/* Ruta corta en el encabezado (pantallas angostas) */
+.mini { position: absolute; left: var(--gutter); right: var(--gutter); bottom: -7px; height: 14px; pointer-events: none; display: none; --p: 0%; }
+.has-mini .mini { display: block; }
+.mini-line, .mini-done { position: absolute; left: 0; top: 6px; height: 2px; }
+.mini-line { right: 0; background: var(--rule); }
+.mini-done { width: var(--p); background: var(--crop); }
+.mini-ticks i {
+  position: absolute; top: 3px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%;
+  background: var(--paper); border: 1.5px solid var(--plan);
+}
+.mini-ticks i.on { background: var(--crop); border-color: var(--crop); }
+.mini-drone { position: absolute; top: -2px; left: var(--p); width: 18px; height: 18px; margin-left: -9px; overflow: visible; }
+
 /* ---------- Portada ---------- */
 .hero { padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(3rem, 7vw, 5rem); }
 .hero .wrap {
@@ -117,23 +138,42 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .hero h1 span { display: block; }
 .role {
-  margin: 0 0 1.4rem;
-  font-size: clamp(1.15rem, 1.9vw, 1.35rem);
-  font-weight: 560;
-  font-stretch: 104%;
-  line-height: 1.35;
-  max-width: 40ch;
+  margin: 0 0 1rem;
+  font-size: clamp(1.3rem, 2.3vw, 1.65rem);
+  font-weight: 620;
+  font-stretch: 102%;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  max-width: 28ch;
 }
-.pitch { margin: 0 0 1.8rem; color: var(--muted); max-width: 54ch; }
+.pitch { margin: 0 0 1.6rem; color: var(--muted); max-width: 54ch; }
+
+.proof {
+  list-style: none; margin: 0 0 1.9rem; padding: 0;
+  display: grid; grid-template-columns: repeat(3, auto); justify-content: start;
+  border-block: 1px solid var(--rule);
+}
+.proof li { padding: 0.75rem 1.4rem 0.8rem; border-left: 1px solid var(--rule); }
+.proof li:first-child { padding-left: 0; border-left: 0; }
+.proof b {
+  display: block; font-size: 1.4rem; font-weight: 760; font-stretch: 125%;
+  letter-spacing: -0.01em; line-height: 1.1;
+}
+.proof b span { display: inline; max-width: none; margin: 0; font-size: inherit; line-height: inherit; color: inherit; }
+.proof li > span { display: block; max-width: 19ch; margin-top: 0.3rem; font-size: 0.86rem; line-height: 1.35; color: var(--muted); }
+
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
 .btn {
   display: inline-block; text-decoration: none; font-weight: 600; font-stretch: 104%;
   padding: 0.7rem 1.25rem; border-radius: 6px; border: 1.5px solid var(--crop); line-height: 1.2;
+  font-family: inherit; font-size: 1rem; cursor: pointer;
 }
 .btn.primary { background: var(--crop); color: #fff; }
 .btn.primary:hover { background: var(--crop-deep); border-color: var(--crop-deep); color: #fff; }
 .btn.ghost { color: var(--crop); background: transparent; }
 .btn.ghost:hover { background: var(--crop-soft); color: var(--crop-deep); }
+.btn.small { padding: 0.45rem 0.9rem; font-size: 0.92rem; }
+.btn:disabled { opacity: 0.55; cursor: progress; }
 .avail { margin: 1.4rem 0 0; font-size: 0.95rem; color: var(--muted); }
 
 .map { margin: 0; }
@@ -143,6 +183,23 @@ img { max-width: 100%; height: auto; display: block; }
 .route { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 3.4s linear forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .route { animation: none; stroke-dashoffset: 0; } }
+
+/* ---------- Ruta de vuelo de la página (pantallas anchas) ---------- */
+.flight { position: absolute; top: 0; left: 0; width: 80px; height: 0; overflow: visible; pointer-events: none; z-index: 1; display: none; }
+.has-flight .flight { display: block; }
+.flight .plan { fill: none; stroke: var(--plan); stroke-width: 1.5; stroke-dasharray: 1.5 6; stroke-linecap: round; }
+.flight .flown { fill: none; stroke: var(--crop); stroke-width: 2.5; stroke-linecap: round; }
+.flight .wp { fill: var(--paper); stroke: var(--plan); stroke-width: 2; transition: fill 0.3s, stroke 0.3s; }
+.flight .wp.on { fill: var(--crop); stroke: var(--crop); }
+.flight .pad { fill: var(--paper); stroke: var(--plan); stroke-width: 2; transition: fill 0.3s, stroke 0.3s; }
+.flight .pad.on { fill: var(--crop-soft); stroke: var(--crop); }
+.flight .pad-h { font: 700 10px/1 "Archivo", sans-serif; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.flight .shadow { fill: var(--ink); opacity: 0.1; }
+@media (prefers-reduced-motion: reduce) {
+  .flight .drone, .flight .shadow, .flight .flown { display: none; }
+  .flight .wp, .flight .pad { transition: none; }
+  .mini { display: none !important; }
+}
 
 /* ---------- Secciones ---------- */
 section.block { padding-block: clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--rule); }
@@ -175,6 +232,90 @@ h3 { font-size: 1.3rem; font-weight: 680; font-stretch: 108%; line-height: 1.25;
 .stack { font-size: 0.92rem; color: var(--muted); margin: 0 0 1.1rem; }
 .stack strong { color: var(--ink); font-weight: 600; }
 
+/* Cómo programo */
+.tabs { display: none; flex-wrap: wrap; gap: 0.25rem 0.5rem; border-bottom: 1px solid var(--rule); margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem); }
+.js .tabs { display: flex; }
+.tab {
+  font: inherit; font-size: 0.98rem; font-weight: 600; font-stretch: 104%;
+  color: var(--muted); background: none; border: 0; border-bottom: 2.5px solid transparent;
+  padding: 0.7rem 0.2rem 0.6rem; margin: 0 0.9rem -1px 0; cursor: pointer;
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--crop); }
+.tab small { font-size: 0.85em; font-weight: 500; color: var(--muted); }
+
+.panel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.panel + .panel { margin-top: 3rem; }
+.js .panel:not(.on) { display: none; }
+.js .panel + .panel { margin-top: 0; }
+.explain h3 { margin-bottom: 0.75rem; }
+.explain p { margin: 0 0 1rem; max-width: 50ch; }
+
+.codebox { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 10px; overflow: hidden; }
+.codebox figcaption {
+  padding: 0.6rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font: 0.78rem/1.4 var(--mono); color: var(--code-dim); overflow-wrap: anywhere;
+}
+.code { margin: 0; padding: 0.85rem 0 1rem; overflow-x: auto; font: 0.8rem/1.68 var(--mono); tab-size: 4; -moz-tab-size: 4; }
+/* El número va fuera de la línea para que las tabulaciones se midan desde el código y no desde el número */
+.code .l { position: relative; display: block; white-space: pre; padding: 0 1.25rem 0 4.5rem; }
+.code .l::before {
+  content: attr(data-n); position: absolute; left: 0; width: 3.4rem;
+  text-align: right; color: #627569; -webkit-user-select: none; user-select: none;
+}
+.code .l.gap::before { content: "⋮"; }
+.tk-k, .tk-kd, .tk-kn, .tk-kr, .tk-kc, .tk-kp, .tk-ow { color: #9DD3A8; }
+.tk-kt, .tk-nc, .tk-nn { color: #A9CCDB; }
+.tk-s, .tk-s1, .tk-s2, .tk-sa, .tk-se, .tk-sc { color: #E6CB8E; }
+.tk-m, .tk-mi, .tk-mf, .tk-mh { color: #CFDD9F; }
+.tk-c, .tk-c1, .tk-cm, .tk-cs, .tk-sd, .tk-cp { color: #8FA196; font-style: italic; }
+.tk-nf, .tk-fm { color: #F1F5EF; font-weight: 600; }
+.tk-nb, .tk-bp { color: #C7B8E8; }
+
+.gen { display: none; margin-top: 1.4rem; background: #15131C; color: #E9E5F2; border-radius: 10px; padding: 1rem 1rem 0.9rem; }
+.js .gen { display: block; }
+.gen svg { display: block; width: 100%; max-width: 20rem; height: auto; margin: 0 auto; }
+.gen-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; margin-top: 0.8rem; }
+.gen button {
+  font: inherit; font-size: 0.92rem; font-weight: 650; font-stretch: 104%;
+  color: #15131C; background: #F2C14E; border: 0; border-radius: 6px; padding: 0.5rem 0.95rem; cursor: pointer;
+}
+.gen button:hover { background: #F7D27A; }
+.gen button:focus-visible { outline-color: #F2C14E; }
+.seed { font-size: 0.86rem; color: #B9B2CC; font-variant-numeric: tabular-nums; }
+.legend { list-style: none; margin: 0.8rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; font-size: 0.82rem; color: #B9B2CC; }
+.legend i { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 3px; margin-right: 0.4rem; vertical-align: -0.08em; }
+.k-start { background: #F4F0E6; } .k-boss { background: #E0663A; } .k-treasure { background: #F2C14E; }
+.k-shop { background: #6CC08B; } .k-secret { border: 1.5px dashed #A795E0; }
+.room, .door { transform-box: fill-box; transform-origin: center; }
+.gen.anim .room, .gen.anim .door { animation: pop 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.25) both; }
+@keyframes pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .gen.anim .room, .gen.anim .door { animation: none; } }
+.note { margin: 0.75rem 0 0; font-size: 0.88rem; color: var(--muted); max-width: 60ch; }
+
+.ci { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.ci-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: 0.9rem; }
+.term {
+  margin: 0; min-height: 17.5em; padding: 1rem 1.15rem; border-radius: 10px;
+  background: var(--code-bg); color: var(--code-fg);
+  font: 0.78rem/1.62 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.term .cmd { color: #BFE3C6; }
+.term .dim { color: var(--code-dim); }
+.term .ok { color: #9DD3A8; font-weight: 700; }
+.term .run { color: var(--code-dim); }
+.term .cursor { display: inline-block; width: 0.55em; height: 1.05em; vertical-align: -0.15em; background: #BFE3C6; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.stackt { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.stackt h3 { margin-bottom: 1rem; }
+.stackt table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+.stackt th, .stackt td { text-align: left; vertical-align: top; padding: 0.7rem 1.25rem 0.7rem 0; border-top: 1px solid var(--rule); }
+.stackt thead th { border-top: 0; padding-bottom: 0.5rem; font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+.stackt tbody th { width: 10.5rem; font-weight: 650; font-stretch: 104%; }
+.stackt td.where { width: 34%; color: var(--muted); }
+.stackt tbody tr:last-child > * { border-bottom: 1px solid var(--rule); }
+
 /* Experiencia: línea de tiempo */
 .timeline { list-style: none; margin: 0; padding: 0; max-width: 58rem; }
 .job { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 2rem; position: relative; padding-bottom: 2.4rem; }
@@ -205,12 +346,6 @@ h3 { font-size: 1.3rem; font-weight: 680; font-stretch: 108%; line-height: 1.25;
 .entries b { display: block; font-weight: 620; font-stretch: 104%; line-height: 1.35; }
 .entries span.meta { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 0.2rem; }
 
-/* Habilidades */
-.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
-.skills h3 { font-size: 1.1rem; margin-bottom: 0.7rem; }
-.skills ul { list-style: none; margin: 0; padding: 0; }
-.skills li { padding: 0.32rem 0; border-bottom: 1px dashed var(--rule); }
-
 /* Contacto */
 .contact { background: var(--field); }
 .mail {
@@ -226,12 +361,20 @@ footer { padding-block: 2rem; color: var(--muted); font-size: 0.875rem; }
 footer p { margin: 0; }
 
 /* ---------- Pantallas chicas ---------- */
+@media (max-width: 960px) {
+  .panel { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 860px) {
   .hero .wrap, .project, .project.flip, .two { grid-template-columns: minmax(0, 1fr); }
   .project.flip .shot { order: 0; }
   .shot { position: static; }
-  .skills { grid-template-columns: minmax(0, 1fr); }
   .nav { display: none; }
+}
+@media (max-width: 700px) {
+  .stackt thead { display: none; }
+  .stackt tr { display: block; padding: 0.8rem 0; border-top: 1px solid var(--rule); }
+  .stackt tbody tr:last-child { border-bottom: 1px solid var(--rule); }
+  .stackt th, .stackt td { display: block; width: auto !important; padding: 0.1rem 0; border: 0 !important; }
 }
 @media (max-width: 620px) {
   .job { grid-template-columns: minmax(0, 1fr); }
@@ -239,10 +382,22 @@ footer p { margin: 0; }
   .when { text-align: left; padding-left: 1.6rem; }
   .job .body::before { left: -0.36rem; top: -1.38rem; }
   .job .body { padding-left: 1.6rem; }
+  .code { font-size: 0.75rem; }
+  .code .l { padding-left: 3.4rem; }
+  .code .l::before { width: 2.5rem; }
+}
+@media (max-width: 540px) {
+  .proof { grid-template-columns: minmax(0, 1fr); }
+  .proof li { display: flex; align-items: baseline; gap: 0.9rem; padding: 0.6rem 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .proof li:first-child { border-top: 0; }
+  .proof b { min-width: 8.2rem; font-size: 1.25rem; white-space: nowrap; }
+  .proof li > span { max-width: none; margin: 0; }
 }
 
 @media print {
-  .top, .lang, .skip, .map { display: none; }
+  .top, .lang, .skip, .map, .flight, .mini, .tabs, .gen, #replay { display: none !important; }
+  .js .panel:not(.on) { display: grid; }
+  .js .panel + .panel { margin-top: 2rem; }
   section.block { border: 0; padding-block: 1.2rem; }
 }
 </style>
@@ -255,6 +410,7 @@ footer p { margin: 0; }
     <a class="brand" href="#top">Ignacio Bongiovanni</a>
     <nav class="nav" aria-label="Secciones">
       <a href="#proyectos"><span class="es">Proyectos</span><span class="en">Projects</span></a>
+      <a href="#codigo"><span class="es">Código</span><span class="en">Code</span></a>
       <a href="#experiencia"><span class="es">Experiencia</span><span class="en">Experience</span></a>
       <a href="#formacion"><span class="es">Formación</span><span class="en">Education</span></a>
       <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
@@ -264,6 +420,17 @@ footer p { margin: 0; }
       <button type="button" data-set-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
     </div>
   </div>
+  <div class="mini" id="mini" aria-hidden="true">
+    <i class="mini-line"></i><i class="mini-done"></i><span class="mini-ticks"></span>
+    <svg class="mini-drone" viewBox="-14 -14 28 28" focusable="false">
+      <g stroke="#1F2A24" stroke-width="1.8" fill="#FBFCFA">
+        <line x1="-8" y1="-8" x2="8" y2="8"/><line x1="8" y1="-8" x2="-8" y2="8"/>
+        <circle cx="-8" cy="-8" r="4.4"/><circle cx="8" cy="-8" r="4.4"/>
+        <circle cx="-8" cy="8" r="4.4"/><circle cx="8" cy="8" r="4.4"/>
+      </g>
+      <rect x="-4" y="-4" width="8" height="8" rx="2" fill="#1F2A24"/>
+    </svg>
+  </div>
 </header>
 
 <main id="contenido">
@@ -271,16 +438,21 @@ footer p { margin: 0; }
 <section class="hero" aria-labelledby="nombre">
   <div class="wrap">
     <div>
-      <h1 id="nombre"><span>Ignacio Facundo</span><span>Bongiovanni</span></h1>
+      <h1 id="nombre" data-wp><span>Ignacio Facundo</span><span>Bongiovanni</span></h1>
       <p class="role">
-        <span class="es">Técnico en Informática y estudiante de Análisis Funcional de Sistemas</span>
-        <span class="en">IT Technician and Systems Analysis student</span>
+        <span class="es">Mantengo sistemas funcionando y programo los que faltan.</span>
+        <span class="en">I keep systems running and build the ones that are missing.</span>
       </p>
-      <p class="pitch es">Trabajo en soporte, redes e infraestructura, y desarrollo software de punta a punta. Hoy hago mi pasantía de infraestructura y monitoreo en Agronorte. Soy de San Justo, Santa Fe, y también estoy certificado como operador de drones agrícolas.</p>
-      <p class="pitch en">I work in IT support, networking and infrastructure, and I build software end to end. I'm currently an infrastructure and monitoring intern at Agronorte. I'm based in San Justo, Santa Fe, Argentina, and I'm also a certified agricultural drone operator.</p>
+      <p class="pitch es">Técnico en Informática y estudiante de Análisis Funcional de Sistemas. Hoy hago mi pasantía de infraestructura y monitoreo en Agronorte y estoy certificado como operador de drones agrícolas. Soy de San Justo, Santa Fe.</p>
+      <p class="pitch en">IT Technician and Systems Analysis student. I'm currently an infrastructure and monitoring intern at Agronorte, and I'm a certified agricultural drone operator. I'm based in San Justo, Santa Fe, Argentina.</p>
+      <ul class="proof">
+        <li><b><span class="es">1.500+</span><span class="en">1,500+</span></b><span class="es">tests automatizados en mis proyectos</span><span class="en">automated tests in my projects</span></li>
+        <li><b>100+</b><span class="es">alertas de monitoreo analizadas en Agronorte</span><span class="en">monitoring alerts reviewed at Agronorte</span></li>
+        <li><b>DJI Agras</b><span class="es">operador certificado de drones agrícolas</span><span class="en">certified agricultural drone operator</span></li>
+      </ul>
       <div class="actions">
         <a class="btn primary" href="#proyectos"><span class="es">Ver proyectos</span><span class="en">See projects</span></a>
-        <a class="btn ghost" href="#contacto"><span class="es">Escribirme</span><span class="en">Get in touch</span></a>
+        <a class="btn ghost" href="assets/CV_IgnacioBongiovanni.pdf" download="CV_IgnacioBongiovanni.pdf"><span class="es">Descargar CV</span><span class="en">Download CV (Spanish)</span></a>
       </div>
       <p class="avail">
         <span class="es">Disponibilidad inmediata, con movilidad en la región.</span>
@@ -357,7 +529,7 @@ footer p { margin: 0; }
 
 <section class="block" id="proyectos" aria-labelledby="t-proyectos">
   <div class="wrap">
-    <h2 id="t-proyectos"><span class="es">Proyectos</span><span class="en">Projects</span></h2>
+    <h2 id="t-proyectos" data-wp><span class="es">Proyectos</span><span class="en">Projects</span></h2>
     <p class="lead es">Tres proyectos propios, con el código abierto en GitHub.</p>
     <p class="lead en">Three personal projects, with the source code on GitHub.</p>
 
@@ -385,13 +557,15 @@ footer p { margin: 0; }
           <li>Libro Diario, Mayor, Balance, IVA, Caja, Banco y Stock, con 16 controles automáticos de integridad.</li>
           <li>Tablero de gestión con 15 indicadores, simulador y exportación a PDF y Excel.</li>
           <li>Seguridad: JWT, roles validados en el servidor, contraseñas con PBKDF2, límite de intentos y auditoría.</li>
-          <li>Más de 500 tests automatizados contra PostgreSQL real. Lo presenté en cuatro materias de la carrera y en la 1.ª Maratón de Programación de San Justo.</li>
+          <li>Más de 1.000 tests automatizados en el backend, 477 de ellos contra PostgreSQL real, que corren en GitHub Actions con cada cambio.</li>
+          <li>Lo presenté en cuatro materias de la carrera y en la 1.ª Maratón de Programación de San Justo.</li>
         </ul>
         <ul class="en">
           <li>General journal, ledger, balance sheet, VAT, cash, bank and inventory, with 16 automatic integrity checks.</li>
           <li>Management dashboard with 15 indicators, a simulator and PDF and Excel export.</li>
           <li>Security: JWT, server-side role checks, PBKDF2 password hashing, login rate limiting and an audit log.</li>
-          <li>Over 500 automated tests against a real PostgreSQL database. I presented it in four courses of my degree and at San Justo's first Programming Marathon.</li>
+          <li>Over 1,000 automated backend tests, 477 of them against a real PostgreSQL database, running on GitHub Actions with every change.</li>
+          <li>I presented it in four courses of my degree and at San Justo's first Programming Marathon.</li>
         </ul>
         <p class="stack"><strong><span class="es">Tecnologías:</span><span class="en">Stack:</span></strong> .NET 10 (C#), React 19, TypeScript, PostgreSQL, Entity Framework Core, Docker.</p>
         <a href="https://github.com/IGNACIOBONGIOVANNI/gymstudio-erp"><span class="es">Ver el código en GitHub</span><span class="en">View the code on GitHub</span></a>
@@ -429,6 +603,7 @@ footer p { margin: 0; }
         <a href="https://github.com/IGNACIOBONGIOVANNI/brasa"><span class="es">Ver el código en GitHub</span><span class="en">View the code on GitHub</span></a>
       </div>
     </article>
+
     <article class="project">
       <figure class="shot">
         <img src="assets/gympro-calendario.png" width="1131" height="700" loading="lazy"
@@ -463,9 +638,133 @@ footer p { margin: 0; }
   </div>
 </section>
 
+<section class="block" id="codigo" aria-labelledby="t-codigo">
+  <div class="wrap">
+    <h2 id="t-codigo" data-wp><span class="es">Cómo programo</span><span class="en">How I code</span></h2>
+    <p class="lead es">Fragmentos reales de mis proyectos, tal cual están en GitHub, con lo que resuelve cada uno.</p>
+    <p class="lead en">Real excerpts from my projects, exactly as they are on GitHub, and what each one solves.</p>
+
+    <div class="tabs" role="tablist" aria-label="Ejemplos de código" data-aria-es="Ejemplos de código" data-aria-en="Code examples">
+      <button class="tab" type="button" role="tab" id="tab-regla" aria-controls="panel-regla" aria-selected="true">
+        <span class="es">Regla de negocio</span><span class="en">Business rule</span> <small>C#</small>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-test" aria-controls="panel-test" aria-selected="false" tabindex="-1">
+        <span class="es">Su test</span><span class="en">Its test</span> <small>xUnit</small>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-gen" aria-controls="panel-gen" aria-selected="false" tabindex="-1">
+        <span class="es">Generación de pisos</span><span class="en">Floor generation</span> <small>GDScript</small>
+      </button>
+    </div>
+
+    <div class="panel on" role="tabpanel" id="panel-regla" aria-labelledby="tab-regla">
+      <div class="explain">
+        <h3><span class="es">Un asiento solo se confirma si balancea</span><span class="en">An entry is only posted if it balances</span></h3>
+        <p class="es">En GymStudio, cada venta, compra o anulación genera un asiento contable. La regla de la partida doble vive en el dominio: si el Debe y el Haber no suman lo mismo, el asiento no se confirma, venga de donde venga el pedido.</p>
+        <p class="en">In GymStudio, every sale, purchase or cancellation creates an accounting entry. The double-entry rule lives in the domain model: if debits and credits don't add up, the entry can't be posted, no matter where the request comes from.</p>
+        <p class="es">Los totales no se guardan en la base: se calculan siempre desde las líneas, así nunca quedan desactualizados.</p>
+        <p class="en">Totals aren't stored in the database: they're always computed from the lines, so they can never go stale.</p>
+        <a href="https://github.com/IGNACIOBONGIOVANNI/gymstudio-erp/blob/main/backend/src/EstudioContable.Domain/AsientoContable.cs#L78-L102"><span class="es">Ver el archivo en GitHub</span><span class="en">View the file on GitHub</span></a>
+      </div>
+      <figure class="codebox">
+        <figcaption>backend/src/EstudioContable.Domain/AsientoContable.cs</figcaption>
+        <pre class="code"><code><span class="l" data-n="38"><span class="tk-c1">// Totales calculados en memoria: no se persisten como columnas,</span></span><span class="l" data-n="39"><span class="tk-c1">// siempre se derivan de las líneas para evitar inconsistencias.</span></span><span class="l" data-n="40"><span class="tk-k">public</span><span class="tk-w"> </span><span class="tk-kt">decimal</span><span class="tk-w"> </span><span class="tk-n">TotalDebe</span><span class="tk-w"> </span><span class="tk-o">=&gt;</span><span class="tk-w"> </span><span class="tk-n">_lineas</span><span class="tk-p">.</span><span class="tk-n">Sum</span><span class="tk-p">(</span><span class="tk-n">l</span><span class="tk-w"> </span><span class="tk-o">=&gt;</span><span class="tk-w"> </span><span class="tk-n">l</span><span class="tk-p">.</span><span class="tk-n">Debe</span><span class="tk-p">);</span></span><span class="l" data-n="41"><span class="tk-k">public</span><span class="tk-w"> </span><span class="tk-kt">decimal</span><span class="tk-w"> </span><span class="tk-n">TotalHaber</span><span class="tk-w"> </span><span class="tk-o">=&gt;</span><span class="tk-w"> </span><span class="tk-n">_lineas</span><span class="tk-p">.</span><span class="tk-n">Sum</span><span class="tk-p">(</span><span class="tk-n">l</span><span class="tk-w"> </span><span class="tk-o">=&gt;</span><span class="tk-w"> </span><span class="tk-n">l</span><span class="tk-p">.</span><span class="tk-n">Haber</span><span class="tk-p">);</span></span><span class="l" data-n="42"><span class="tk-k">public</span><span class="tk-w"> </span><span class="tk-kt">bool</span><span class="tk-w"> </span><span class="tk-n">EstaBalanceado</span><span class="tk-w"> </span><span class="tk-o">=&gt;</span><span class="tk-w"> </span><span class="tk-n">Math</span><span class="tk-p">.</span><span class="tk-n">Round</span><span class="tk-p">(</span><span class="tk-n">TotalDebe</span><span class="tk-p">,</span><span class="tk-w"> </span><span class="tk-mi">2</span><span class="tk-p">)</span><span class="tk-w"> </span><span class="tk-o">==</span><span class="tk-w"> </span><span class="tk-n">Math</span><span class="tk-p">.</span><span class="tk-n">Round</span><span class="tk-p">(</span><span class="tk-n">TotalHaber</span><span class="tk-p">,</span><span class="tk-w"> </span><span class="tk-mi">2</span><span class="tk-p">)</span><span class="tk-w"> </span><span class="tk-o">&amp;&amp;</span><span class="tk-w"> </span><span class="tk-n">Math</span><span class="tk-p">.</span><span class="tk-n">Round</span><span class="tk-p">(</span><span class="tk-n">TotalDebe</span><span class="tk-p">,</span><span class="tk-w"> </span><span class="tk-mi">2</span><span class="tk-p">)</span><span class="tk-w"> </span><span class="tk-o">&gt;</span><span class="tk-w"> </span><span class="tk-mi">0</span><span class="tk-p">;</span></span><span class="l gap"><span class="tk-c1">// …</span></span><span class="l" data-n="78"><span class="tk-c1">/// &lt;summary&gt;</span></span><span class="l" data-n="79"><span class="tk-c1">/// REGLA DE NEGOCIO CENTRAL: confirma el asiento sólo si la partida doble</span></span><span class="l" data-n="80"><span class="tk-c1">/// se cumple estrictamente (suma Debe == suma Haber). Si no balancea,</span></span><span class="l" data-n="81"><span class="tk-c1">/// lanza AsientoDesbalanceadoException y el asiento permanece en Borrador</span></span><span class="l" data-n="82"><span class="tk-c1">/// (ninguno de los campos de auditoría se toca en ese caso).</span></span><span class="l" data-n="83"><span class="tk-c1">/// &lt;/summary&gt;</span></span><span class="l" data-n="84"><span class="tk-c1">/// &lt;param name="usuarioConfirmacionId"&gt;</span></span><span class="l" data-n="85"><span class="tk-c1">/// Id del usuario (típicamente rol Contador/Administrador) que ejecuta la confirmación.</span></span><span class="l" data-n="86"><span class="tk-c1">/// Puede diferir del usuario que creó el asiento originalmente.</span></span><span class="l" data-n="87"><span class="tk-c1">/// &lt;/param&gt;</span></span><span class="l" data-n="88"><span class="tk-k">public</span><span class="tk-w"> </span><span class="tk-k">void</span><span class="tk-w"> </span><span class="tk-nf">Confirmar</span><span class="tk-p">(</span><span class="tk-kt">long</span><span class="tk-w"> </span><span class="tk-n">usuarioConfirmacionId</span><span class="tk-p">)</span></span><span class="l" data-n="89"><span class="tk-p">{</span></span><span class="l" data-n="90"><span class="tk-w">    </span><span class="tk-k">if</span><span class="tk-w"> </span><span class="tk-p">(</span><span class="tk-n">Estado</span><span class="tk-w"> </span><span class="tk-o">!=</span><span class="tk-w"> </span><span class="tk-n">EstadoAsiento</span><span class="tk-p">.</span><span class="tk-n">Borrador</span><span class="tk-p">)</span></span><span class="l" data-n="91"><span class="tk-w">        </span><span class="tk-k">throw</span><span class="tk-w"> </span><span class="tk-k">new</span><span class="tk-w"> </span><span class="tk-nf">InvalidOperationException</span><span class="tk-p">(</span><span class="tk-s">"Sólo un asiento en Borrador puede confirmarse."</span><span class="tk-p">);</span></span><span class="l" data-n="92"></span><span class="l" data-n="93"><span class="tk-w">    </span><span class="tk-k">if</span><span class="tk-w"> </span><span class="tk-p">(</span><span class="tk-n">_lineas</span><span class="tk-p">.</span><span class="tk-n">Count</span><span class="tk-w"> </span><span class="tk-o">&lt;</span><span class="tk-w"> </span><span class="tk-mi">2</span><span class="tk-p">)</span></span><span class="l" data-n="94"><span class="tk-w">        </span><span class="tk-k">throw</span><span class="tk-w"> </span><span class="tk-k">new</span><span class="tk-w"> </span><span class="tk-nf">InvalidOperationException</span><span class="tk-p">(</span><span class="tk-s">"Un asiento requiere al menos dos líneas (una al Debe y otra al Haber)."</span><span class="tk-p">);</span></span><span class="l" data-n="95"></span><span class="l" data-n="96"><span class="tk-w">    </span><span class="tk-k">if</span><span class="tk-w"> </span><span class="tk-p">(</span><span class="tk-o">!</span><span class="tk-n">EstaBalanceado</span><span class="tk-p">)</span></span><span class="l" data-n="97"><span class="tk-w">        </span><span class="tk-k">throw</span><span class="tk-w"> </span><span class="tk-k">new</span><span class="tk-w"> </span><span class="tk-nf">AsientoDesbalanceadoException</span><span class="tk-p">(</span><span class="tk-n">TotalDebe</span><span class="tk-p">,</span><span class="tk-w"> </span><span class="tk-n">TotalHaber</span><span class="tk-p">);</span></span><span class="l" data-n="98"></span><span class="l" data-n="99"><span class="tk-w">    </span><span class="tk-n">Estado</span><span class="tk-w"> </span><span class="tk-o">=</span><span class="tk-w"> </span><span class="tk-n">EstadoAsiento</span><span class="tk-p">.</span><span class="tk-n">Confirmado</span><span class="tk-p">;</span></span><span class="l" data-n="100"><span class="tk-w">    </span><span class="tk-n">FechaConfirmacion</span><span class="tk-w"> </span><span class="tk-o">=</span><span class="tk-w"> </span><span class="tk-n">DateTimeOffset</span><span class="tk-p">.</span><span class="tk-n">UtcNow</span><span class="tk-p">;</span></span><span class="l" data-n="101"><span class="tk-w">    </span><span class="tk-n">UsuarioConfirmacionId</span><span class="tk-w"> </span><span class="tk-o">=</span><span class="tk-w"> </span><span class="tk-n">usuarioConfirmacionId</span><span class="tk-p">;</span></span><span class="l" data-n="102"><span class="tk-p">}</span></span></code></pre>
+      </figure>
+    </div>
+
+    <div class="panel" role="tabpanel" id="panel-test" aria-labelledby="tab-test">
+      <div class="explain">
+        <h3><span class="es">Cada regla tiene su test</span><span class="en">Every rule has a test</span></h3>
+        <p class="es">Este test arma un asiento que no balancea, con 100 al Debe y 90 al Haber, y comprueba tres cosas: que falla, que informa la diferencia exacta y que el asiento queda en borrador.</p>
+        <p class="en">This test builds an entry that doesn't balance, with 100 in debits and 90 in credits, and checks three things: it fails, it reports the exact difference and the entry stays as a draft.</p>
+        <p class="es">Hay 546 tests de dominio como este, más 477 de integración que levantan la API completa contra un PostgreSQL real.</p>
+        <p class="en">There are 546 domain tests like this one, plus 477 integration tests that run the full API against a real PostgreSQL database.</p>
+        <a href="https://github.com/IGNACIOBONGIOVANNI/gymstudio-erp/blob/main/backend/tests/EstudioContable.Domain.Tests/AsientoContableTests.cs#L33-L45"><span class="es">Ver el archivo en GitHub</span><span class="en">View the file on GitHub</span></a>
+      </div>
+      <figure class="codebox">
+        <figcaption>backend/tests/EstudioContable.Domain.Tests/AsientoContableTests.cs</figcaption>
+        <pre class="code"><code><span class="l" data-n="33"><span class="tk-na">[Fact]</span></span><span class="l" data-n="34"><span class="tk-k">public</span><span class="tk-w"> </span><span class="tk-k">void</span><span class="tk-w"> </span><span class="tk-nf">Confirmar_asiento_desbalanceado_falla_y_queda_en_borrador</span><span class="tk-p">()</span></span><span class="l" data-n="35"><span class="tk-p">{</span></span><span class="l" data-n="36"><span class="tk-w">    </span><span class="tk-kt">var</span><span class="tk-w"> </span><span class="tk-n">asiento</span><span class="tk-w"> </span><span class="tk-o">=</span><span class="tk-w"> </span><span class="tk-n">NuevoAsiento</span><span class="tk-p">();</span></span><span class="l" data-n="37"><span class="tk-w">    </span><span class="tk-n">asiento</span><span class="tk-p">.</span><span class="tk-n">AgregarLinea</span><span class="tk-p">(</span><span class="tk-n">Caja</span><span class="tk-p">,</span><span class="tk-w"> </span><span class="tk-mi">100</span><span class="tk-p">,</span><span class="tk-w"> </span><span class="tk-mi">0</span><span class="tk-p">);</span></span><span class="l" data-n="38"><span class="tk-w">    </span><span class="tk-n">asiento</span><span class="tk-p">.</span><span class="tk-n">AgregarLinea</span><span class="tk-p">(</span><span class="tk-n">Ventas</span><span class="tk-p">,</span><span class="tk-w"> </span><span class="tk-mi">0</span><span class="tk-p">,</span><span class="tk-w"> </span><span class="tk-mi">90</span><span class="tk-p">);</span></span><span class="l" data-n="39"></span><span class="l" data-n="40"><span class="tk-w">    </span><span class="tk-kt">var</span><span class="tk-w"> </span><span class="tk-n">error</span><span class="tk-w"> </span><span class="tk-o">=</span><span class="tk-w"> </span><span class="tk-n">Assert</span><span class="tk-p">.</span><span class="tk-n">Throws</span><span class="tk-o">&lt;</span><span class="tk-n">AsientoDesbalanceadoException</span><span class="tk-o">&gt;</span><span class="tk-p">(()</span><span class="tk-w"> </span><span class="tk-o">=&gt;</span><span class="tk-w"> </span><span class="tk-n">asiento</span><span class="tk-p">.</span><span class="tk-n">Confirmar</span><span class="tk-p">(</span><span class="tk-mi">1</span><span class="tk-p">));</span></span><span class="l" data-n="41"></span><span class="l" data-n="42"><span class="tk-w">    </span><span class="tk-n">Assert</span><span class="tk-p">.</span><span class="tk-n">Equal</span><span class="tk-p">(</span><span class="tk-mi">10</span><span class="tk-p">,</span><span class="tk-w"> </span><span class="tk-n">error</span><span class="tk-p">.</span><span class="tk-n">Diferencia</span><span class="tk-p">);</span></span><span class="l" data-n="43"><span class="tk-w">    </span><span class="tk-n">Assert</span><span class="tk-p">.</span><span class="tk-n">Equal</span><span class="tk-p">(</span><span class="tk-n">EstadoAsiento</span><span class="tk-p">.</span><span class="tk-n">Borrador</span><span class="tk-p">,</span><span class="tk-w"> </span><span class="tk-n">asiento</span><span class="tk-p">.</span><span class="tk-n">Estado</span><span class="tk-p">);</span></span><span class="l" data-n="44"><span class="tk-w">    </span><span class="tk-n">Assert</span><span class="tk-p">.</span><span class="tk-n">Null</span><span class="tk-p">(</span><span class="tk-n">asiento</span><span class="tk-p">.</span><span class="tk-n">FechaConfirmacion</span><span class="tk-p">);</span></span><span class="l" data-n="45"><span class="tk-p">}</span></span></code></pre>
+      </figure>
+    </div>
+
+    <div class="panel" role="tabpanel" id="panel-gen" aria-labelledby="tab-gen">
+      <div class="explain">
+        <h3><span class="es">Un piso distinto en cada partida, y reproducible</span><span class="en">A different floor every run, and reproducible</span></h3>
+        <p class="es">En Brasa, cada piso sale de una semilla: con la misma semilla, el mismo piso. Las salas crecen desde el centro sin formar ciclos, el jefe va al callejón sin salida más lejano y, si alguna regla no se cumple, se vuelve a intentar.</p>
+        <p class="en">In Brasa, every floor comes from a seed: same seed, same floor. Rooms grow out from the center without forming loops, the boss goes in the farthest dead end and, if a rule can't be met, it tries again.</p>
+        <div class="gen" id="gen">
+          <svg id="gen-map" role="img" aria-label=""></svg>
+          <div class="gen-bar">
+            <button type="button" id="gen-btn"><span class="es">Generar otro piso</span><span class="en">Generate another floor</span></button>
+            <span class="seed"><span class="es">Semilla</span><span class="en">Seed</span> <span id="gen-seed"></span></span>
+          </div>
+          <ul class="legend">
+            <li><i class="k-start"></i><span class="es">Inicio</span><span class="en">Start</span></li>
+            <li><i class="k-boss"></i><span class="es">Jefe</span><span class="en">Boss</span></li>
+            <li><i class="k-treasure"></i><span class="es">Tesoro</span><span class="en">Treasure</span></li>
+            <li><i class="k-shop"></i><span class="es">Tienda</span><span class="en">Shop</span></li>
+            <li><i class="k-secret"></i><span class="es">Secreta</span><span class="en">Secret</span></li>
+          </ul>
+        </div>
+        <p class="note es">Es la misma lógica, pasada a JavaScript para que la pruebes acá. Usa otro generador de números al azar, así que las semillas no coinciden con las del juego.</p>
+        <p class="note en">It's the same logic, ported to JavaScript so you can try it here. It uses a different random number generator, so seeds don't match the ones in the game.</p>
+        <p class="note"><a href="https://github.com/IGNACIOBONGIOVANNI/brasa/blob/main/core/floor_gen/floor_generator.gd#L25-L52"><span class="es">Ver el archivo en GitHub</span><span class="en">View the file on GitHub</span></a></p>
+      </div>
+      <figure class="codebox">
+        <figcaption>core/floor_gen/floor_generator.gd</figcaption>
+        <pre class="code"><code><span class="l" data-n="25"><span class="tk-k">static</span><span class="tk-w"> </span><span class="tk-k">func</span><span class="tk-w"> </span><span class="tk-n">_try_generate</span><span class="tk-p">(</span><span class="tk-n">rng</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-n">RandomNumberGenerator</span><span class="tk-p">,</span><span class="tk-w"> </span><span class="tk-n">params</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-n">FloorParams</span><span class="tk-p">,</span><span class="tk-w"> </span><span class="tk-n">room_count</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-nb tk-nb-Type">int</span><span class="tk-p">)</span><span class="tk-w"> </span><span class="tk-o">-&gt;</span><span class="tk-w"> </span><span class="tk-n">FloorLayout</span><span class="tk-p">:</span></span><span class="l" data-n="26"><span class="tk-w">	</span><span class="tk-k">var</span><span class="tk-w"> </span><span class="tk-n">layout</span><span class="tk-w"> </span><span class="tk-p">:</span><span class="tk-o">=</span><span class="tk-w"> </span><span class="tk-n">FloorLayout</span><span class="tk-o">.</span><span class="tk-n">new</span><span class="tk-p">()</span></span><span class="l" data-n="27"><span class="tk-w">	</span><span class="tk-n">layout</span><span class="tk-o">.</span><span class="tk-n">grid_size</span><span class="tk-w"> </span><span class="tk-o">=</span><span class="tk-w"> </span><span class="tk-n">params</span><span class="tk-o">.</span><span class="tk-n">grid_size</span></span><span class="l" data-n="28"><span class="tk-w">	</span><span class="tk-n">layout</span><span class="tk-o">.</span><span class="tk-n">start</span><span class="tk-w"> </span><span class="tk-o">=</span><span class="tk-w"> </span><span class="tk-n">Vector2i</span><span class="tk-p">(</span><span class="tk-n">floori</span><span class="tk-p">(</span><span class="tk-n">params</span><span class="tk-o">.</span><span class="tk-n">grid_size</span><span class="tk-o">.</span><span class="tk-n">x</span><span class="tk-w"> </span><span class="tk-o">*</span><span class="tk-w"> </span><span class="tk-mf">0.5</span><span class="tk-p">),</span><span class="tk-w"> </span><span class="tk-n">floori</span><span class="tk-p">(</span><span class="tk-n">params</span><span class="tk-o">.</span><span class="tk-n">grid_size</span><span class="tk-o">.</span><span class="tk-n">y</span><span class="tk-w"> </span><span class="tk-o">*</span><span class="tk-w"> </span><span class="tk-mf">0.5</span><span class="tk-p">))</span></span><span class="l" data-n="29"><span class="tk-w">	</span><span class="tk-n">layout</span><span class="tk-o">.</span><span class="tk-n">slots</span><span class="tk-p">[</span><span class="tk-n">layout</span><span class="tk-o">.</span><span class="tk-n">start</span><span class="tk-p">]</span><span class="tk-w"> </span><span class="tk-o">=</span><span class="tk-w"> </span><span class="tk-n">RoomSlot</span><span class="tk-o">.</span><span class="tk-n">new</span><span class="tk-p">(</span><span class="tk-n">layout</span><span class="tk-o">.</span><span class="tk-n">start</span><span class="tk-p">,</span><span class="tk-w"> </span><span class="tk-n">RoomSlot</span><span class="tk-o">.</span><span class="tk-n">Kind</span><span class="tk-o">.</span><span class="tk-n">START</span><span class="tk-p">)</span></span><span class="l" data-n="30"><span class="tk-w">	</span><span class="tk-k">var</span><span class="tk-w"> </span><span class="tk-n">queue</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-nb tk-nb-Type">Array</span><span class="tk-p">[</span><span class="tk-n">Vector2i</span><span class="tk-p">]</span><span class="tk-w"> </span><span class="tk-o">=</span><span class="tk-w"> </span><span class="tk-p">[</span><span class="tk-n">layout</span><span class="tk-o">.</span><span class="tk-n">start</span><span class="tk-p">]</span></span><span class="l" data-n="31"><span class="tk-w">	</span><span class="tk-k">while</span><span class="tk-w"> </span><span class="tk-ow">not</span><span class="tk-w"> </span><span class="tk-n">queue</span><span class="tk-o">.</span><span class="tk-n">is_empty</span><span class="tk-p">()</span><span class="tk-w"> </span><span class="tk-ow">and</span><span class="tk-w"> </span><span class="tk-n">layout</span><span class="tk-o">.</span><span class="tk-n">slots</span><span class="tk-o">.</span><span class="tk-n">size</span><span class="tk-p">()</span><span class="tk-w"> </span><span class="tk-o">&lt;</span><span class="tk-w"> </span><span class="tk-n">room_count</span><span class="tk-p">:</span></span><span class="l" data-n="32"><span class="tk-w">		</span><span class="tk-k">var</span><span class="tk-w"> </span><span class="tk-n">cell</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-n">Vector2i</span><span class="tk-w"> </span><span class="tk-o">=</span><span class="tk-w"> </span><span class="tk-n">queue</span><span class="tk-o">.</span><span class="tk-n">pop_front</span><span class="tk-p">()</span></span><span class="l" data-n="33"><span class="tk-w">		</span><span class="tk-k">for</span><span class="tk-w"> </span><span class="tk-n">direction</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-n">Vector2i</span><span class="tk-w"> </span><span class="tk-ow">in</span><span class="tk-w"> </span><span class="tk-n">_shuffled</span><span class="tk-p">(</span><span class="tk-n">FloorLayout</span><span class="tk-o">.</span><span class="tk-n">DIRECTIONS</span><span class="tk-p">,</span><span class="tk-w"> </span><span class="tk-n">rng</span><span class="tk-p">):</span></span><span class="l" data-n="34"><span class="tk-w">			</span><span class="tk-k">var</span><span class="tk-w"> </span><span class="tk-n">next</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-n">Vector2i</span><span class="tk-w"> </span><span class="tk-o">=</span><span class="tk-w"> </span><span class="tk-n">cell</span><span class="tk-w"> </span><span class="tk-o">+</span><span class="tk-w"> </span><span class="tk-n">direction</span></span><span class="l" data-n="35"><span class="tk-w">			</span><span class="tk-k">if</span><span class="tk-w"> </span><span class="tk-n">layout</span><span class="tk-o">.</span><span class="tk-n">slots</span><span class="tk-o">.</span><span class="tk-n">size</span><span class="tk-p">()</span><span class="tk-w"> </span><span class="tk-o">&gt;=</span><span class="tk-w"> </span><span class="tk-n">room_count</span><span class="tk-w"> </span><span class="tk-ow">or</span><span class="tk-w"> </span><span class="tk-ow">not</span><span class="tk-w"> </span><span class="tk-n">layout</span><span class="tk-o">.</span><span class="tk-n">is_inside</span><span class="tk-p">(</span><span class="tk-n">next</span><span class="tk-p">)</span><span class="tk-w"> </span><span class="tk-ow">or</span><span class="tk-w"> </span><span class="tk-n">layout</span><span class="tk-o">.</span><span class="tk-n">has_room</span><span class="tk-p">(</span><span class="tk-n">next</span><span class="tk-p">):</span></span><span class="l" data-n="36"><span class="tk-w">				</span><span class="tk-k">continue</span></span><span class="l" data-n="37"><span class="tk-w">			</span><span class="tk-c1"># Solo si su única vecina es la sala de la que sale: sin ciclos ni salas amontonadas.</span></span><span class="l" data-n="38"><span class="tk-w">			</span><span class="tk-k">if</span><span class="tk-w"> </span><span class="tk-n">layout</span><span class="tk-o">.</span><span class="tk-n">neighbors</span><span class="tk-p">(</span><span class="tk-n">next</span><span class="tk-p">)</span><span class="tk-o">.</span><span class="tk-n">size</span><span class="tk-p">()</span><span class="tk-w"> </span><span class="tk-o">&gt;</span><span class="tk-w"> </span><span class="tk-mi">1</span><span class="tk-w"> </span><span class="tk-ow">or</span><span class="tk-w"> </span><span class="tk-n">rng</span><span class="tk-o">.</span><span class="tk-n">randf</span><span class="tk-p">()</span><span class="tk-w"> </span><span class="tk-o">&lt;</span><span class="tk-w"> </span><span class="tk-n">params</span><span class="tk-o">.</span><span class="tk-n">branch_skip_chance</span><span class="tk-p">:</span></span><span class="l" data-n="39"><span class="tk-w">				</span><span class="tk-k">continue</span></span><span class="l" data-n="40"><span class="tk-w">			</span><span class="tk-n">layout</span><span class="tk-o">.</span><span class="tk-n">slots</span><span class="tk-p">[</span><span class="tk-n">next</span><span class="tk-p">]</span><span class="tk-w"> </span><span class="tk-o">=</span><span class="tk-w"> </span><span class="tk-n">RoomSlot</span><span class="tk-o">.</span><span class="tk-n">new</span><span class="tk-p">(</span><span class="tk-n">next</span><span class="tk-p">)</span></span><span class="l" data-n="41"><span class="tk-w">			</span><span class="tk-n">queue</span><span class="tk-o">.</span><span class="tk-n">append</span><span class="tk-p">(</span><span class="tk-n">next</span><span class="tk-p">)</span></span><span class="l" data-n="42"><span class="tk-w">	</span><span class="tk-k">if</span><span class="tk-w"> </span><span class="tk-n">layout</span><span class="tk-o">.</span><span class="tk-n">slots</span><span class="tk-o">.</span><span class="tk-n">size</span><span class="tk-p">()</span><span class="tk-w"> </span><span class="tk-o">&lt;</span><span class="tk-w"> </span><span class="tk-n">room_count</span><span class="tk-p">:</span></span><span class="l" data-n="43"><span class="tk-w">		</span><span class="tk-k">return</span><span class="tk-w"> </span><span class="tk-nb tk-nb-Type">null</span></span><span class="l" data-n="44"><span class="tk-w">	</span><span class="tk-n">_compute_distances</span><span class="tk-p">(</span><span class="tk-n">layout</span><span class="tk-p">)</span></span><span class="l" data-n="45"><span class="tk-w">	</span><span class="tk-k">var</span><span class="tk-w"> </span><span class="tk-n">dead_ends</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-nb tk-nb-Type">Array</span><span class="tk-p">[</span><span class="tk-n">Vector2i</span><span class="tk-p">]</span><span class="tk-w"> </span><span class="tk-o">=</span><span class="tk-w"> </span><span class="tk-n">_dead_ends</span><span class="tk-p">(</span><span class="tk-n">layout</span><span class="tk-p">)</span></span><span class="l" data-n="46"><span class="tk-w">	</span><span class="tk-k">if</span><span class="tk-w"> </span><span class="tk-n">dead_ends</span><span class="tk-o">.</span><span class="tk-n">size</span><span class="tk-p">()</span><span class="tk-w"> </span><span class="tk-o">&lt;</span><span class="tk-w"> </span><span class="tk-mi">3</span><span class="tk-w"> </span><span class="tk-o">+</span><span class="tk-w"> </span><span class="tk-n">params</span><span class="tk-o">.</span><span class="tk-n">extra_rooms</span><span class="tk-o">.</span><span class="tk-n">size</span><span class="tk-p">():</span></span><span class="l" data-n="47"><span class="tk-w">		</span><span class="tk-k">return</span><span class="tk-w"> </span><span class="tk-nb tk-nb-Type">null</span></span><span class="l" data-n="48"><span class="tk-w">	</span><span class="tk-k">var</span><span class="tk-w"> </span><span class="tk-n">boss</span><span class="tk-p">:</span><span class="tk-w"> </span><span class="tk-n">Vector2i</span><span class="tk-w"> </span><span class="tk-o">=</span><span class="tk-w"> </span><span class="tk-n">_farthest</span><span class="tk-p">(</span><span class="tk-n">layout</span><span class="tk-p">,</span><span class="tk-w"> </span><span class="tk-n">dead_ends</span><span class="tk-p">)</span></span><span class="l" data-n="49"><span class="tk-w">	</span><span class="tk-k">if</span><span class="tk-w"> </span><span class="tk-n">layout</span><span class="tk-o">.</span><span class="tk-n">get_slot</span><span class="tk-p">(</span><span class="tk-n">boss</span><span class="tk-p">)</span><span class="tk-o">.</span><span class="tk-n">distance</span><span class="tk-w"> </span><span class="tk-o">&lt;</span><span class="tk-w"> </span><span class="tk-n">params</span><span class="tk-o">.</span><span class="tk-n">min_boss_distance</span><span class="tk-p">:</span></span><span class="l" data-n="50"><span class="tk-w">		</span><span class="tk-k">return</span><span class="tk-w"> </span><span class="tk-nb tk-nb-Type">null</span></span><span class="l" data-n="51"><span class="tk-w">	</span><span class="tk-n">layout</span><span class="tk-o">.</span><span class="tk-n">get_slot</span><span class="tk-p">(</span><span class="tk-n">boss</span><span class="tk-p">)</span><span class="tk-o">.</span><span class="tk-n">kind</span><span class="tk-w"> </span><span class="tk-o">=</span><span class="tk-w"> </span><span class="tk-n">RoomSlot</span><span class="tk-o">.</span><span class="tk-n">Kind</span><span class="tk-o">.</span><span class="tk-n">BOSS</span></span><span class="l" data-n="52"><span class="tk-w">	</span><span class="tk-n">dead_ends</span><span class="tk-o">.</span><span class="tk-n">erase</span><span class="tk-p">(</span><span class="tk-n">boss</span><span class="tk-p">)</span></span></code></pre>
+      </figure>
+    </div>
+
+    <div class="ci">
+      <div class="ci-head">
+        <h3><span class="es">La última corrida del CI</span><span class="en">The latest CI run</span></h3>
+        <button class="btn ghost small" type="button" id="replay" hidden><span class="es">Repetir la corrida</span><span class="en">Replay the run</span></button>
+      </div>
+      <pre class="term" id="term"><span class="cmd">$ dotnet test backend/tests/EstudioContable.Domain.Tests --no-build</span>
+<span class="dim">Test run for …/EstudioContable.Domain.Tests.dll (.NETCoreApp,Version=v10.0)</span>
+<span class="dim">A total of 1 test files matched the specified pattern.</span>
+
+<span class="ok">Passed!</span>  - Failed:     0, Passed:   546, Skipped:     0, Total:   546, Duration: 229 ms - EstudioContable.Domain.Tests.dll (net10.0)
+
+<span class="cmd">$ dotnet test backend/tests/EstudioContable.IntegrationTests --no-build</span>
+<span class="dim">Test run for …/EstudioContable.IntegrationTests.dll (.NETCoreApp,Version=v10.0)</span>
+<span class="dim">A total of 1 test files matched the specified pattern.</span>
+
+<span class="ok">Passed!</span>  - Failed:     0, Passed:   477, Skipped:     0, Total:   477, Duration: 1 m 5 s - EstudioContable.IntegrationTests.dll (net10.0)</pre>
+      <p class="note es">Salida real de GitHub Actions para GymStudio, en la corrida del 21 de noviembre de 2026. <a href="https://github.com/IGNACIOBONGIOVANNI/gymstudio-erp/actions/runs/44969319369">Ver la corrida completa</a></p>
+      <p class="note en">Real GitHub Actions output for GymStudio, from the November 21, 2026 run. <a href="https://github.com/IGNACIOBONGIOVANNI/gymstudio-erp/actions/runs/44969319369">See the full run</a></p>
+    </div>
+
+    <div class="stackt">
+      <h3><span class="es">Con qué trabajo y dónde lo usé</span><span class="en">What I work with and where I've used it</span></h3>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"><span class="es">Área</span><span class="en">Area</span></th>
+            <th scope="col"><span class="es">Tecnologías</span><span class="en">Technologies</span></th>
+            <th scope="col"><span class="es">Dónde</span><span class="en">Where</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Backend</th><td>C# <span class="es">y</span><span class="en">and</span> .NET 10, API REST, Entity Framework Core</td><td class="where">GymStudio</td></tr>
+          <tr><th scope="row">Frontend</th><td>React 19, TypeScript, Tailwind CSS</td><td class="where">GymStudio</td></tr>
+          <tr><th scope="row"><span class="es">Datos</span><span class="en">Data</span></th><td>PostgreSQL <span class="es">y</span><span class="en">and</span> SQL</td><td class="where">GymStudio</td></tr>
+          <tr><th scope="row"><span class="es">Calidad</span><span class="en">Testing</span></th><td>xUnit, Testcontainers, GUT, GitHub Actions</td><td class="where"><span class="es">GymStudio y Brasa</span><span class="en">GymStudio and Brasa</span></td></tr>
+          <tr><th scope="row"><span class="es">Juegos</span><span class="en">Games</span></th><td>Godot 4, GDScript <span class="es">tipado</span><span class="en">(typed)</span></td><td class="where">Brasa</td></tr>
+          <tr><th scope="row"><span class="es">Escritorio</span><span class="en">Desktop</span></th><td>Python, Tkinter</td><td class="where">GymPro</td></tr>
+          <tr><th scope="row"><span class="es">Herramientas</span><span class="en">Tooling</span></th><td>Git, GitHub, Docker</td><td class="where"><span class="es">Todos mis proyectos</span><span class="en">All my projects</span></td></tr>
+          <tr><th scope="row"><span class="es">Infraestructura</span><span class="en">Infrastructure</span></th><td><span class="es">Zabbix, iTop, Proxmox VE, redes, Cisco Packet Tracer</span><span class="en">Zabbix, iTop, Proxmox VE, networking, Cisco Packet Tracer</span></td><td class="where"><span class="es">Pasantía en Agronorte y la carrera</span><span class="en">Agronorte internship and my degree</span></td></tr>
+          <tr><th scope="row"><span class="es">Soporte</span><span class="en">IT support</span></th><td><span class="es">Armado y reacondicionamiento de PCs, Windows y Microsoft Office, atención a usuarios</span><span class="en">PC assembly and refurbishing, Windows and Microsoft Office, user support</span></td><td class="where"><span class="es">Foro Productivo y Municipalidad de San Justo</span><span class="en">Foro Productivo and San Justo City Hall</span></td></tr>
+          <tr><th scope="row">Drones</th><td><span class="es">DJI Agras T55, T70P y T100, planificación de vuelo</span><span class="en">DJI Agras T55, T70P and T100, flight planning</span></td><td class="where"><span class="es">Certificación DJI Academy</span><span class="en">DJI Academy certification</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
 <section class="block" id="experiencia" aria-labelledby="t-experiencia">
   <div class="wrap">
-    <h2 id="t-experiencia"><span class="es">Experiencia</span><span class="en">Experience</span></h2>
+    <h2 id="t-experiencia" data-wp><span class="es">Experiencia</span><span class="en">Experience</span></h2>
 
     <ol class="timeline">
       <li class="job now">
@@ -526,7 +825,7 @@ footer p { margin: 0; }
 
 <section class="block" id="formacion" aria-labelledby="t-formacion">
   <div class="wrap">
-    <h2 id="t-formacion"><span class="es">Formación y certificaciones</span><span class="en">Education and certifications</span></h2>
+    <h2 id="t-formacion" data-wp><span class="es">Formación y certificaciones</span><span class="en">Education and certifications</span></h2>
     <div class="two">
       <div>
         <h3><span class="es">Formación</span><span class="en">Education</span></h3>
@@ -566,62 +865,18 @@ footer p { margin: 0; }
   </div>
 </section>
 
-<section class="block" id="habilidades" aria-labelledby="t-habilidades">
-  <div class="wrap">
-    <h2 id="t-habilidades"><span class="es">Herramientas que uso</span><span class="en">Tools I use</span></h2>
-    <p class="lead es">Las que usé en el trabajo, en la carrera o en mis proyectos.</p>
-    <p class="lead en">The ones I've used at work, in my studies or in my own projects.</p>
-    <div class="skills">
-      <div>
-        <h3><span class="es">Desarrollo</span><span class="en">Development</span></h3>
-        <ul>
-          <li>C# y .NET, API REST</li>
-          <li>Entity Framework Core</li>
-          <li>React, TypeScript, Tailwind CSS</li>
-          <li>SQL y PostgreSQL</li>
-          <li><span class="es">Python y Tkinter</span><span class="en">Python and Tkinter</span></li>
-          <li>Git y GitHub</li>
-          <li>Docker</li>
-          <li><span class="es">Tests automatizados (xUnit, GUT)</span><span class="en">Automated testing (xUnit, GUT)</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3><span class="es">Infraestructura y soporte</span><span class="en">Infrastructure and support</span></h3>
-        <ul>
-          <li><span class="es">Zabbix (monitoreo)</span><span class="en">Zabbix (monitoring)</span></li>
-          <li><span class="es">iTop (activos y licencias)</span><span class="en">iTop (assets and licenses)</span></li>
-          <li>Proxmox VE</li>
-          <li><span class="es">Redes y diagnóstico de conectividad</span><span class="en">Networking and connectivity troubleshooting</span></li>
-          <li>Cisco Packet Tracer</li>
-          <li><span class="es">Armado y reacondicionamiento de PCs</span><span class="en">PC assembly and refurbishing</span></li>
-          <li>Windows y Microsoft Office</li>
-          <li><span class="es">Soporte a usuarios y documentación</span><span class="en">User support and documentation</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3><span class="es">Drones agrícolas</span><span class="en">Agricultural drones</span></h3>
-        <ul>
-          <li>DJI Agras T55, T70P, T100</li>
-          <li><span class="es">Planificación de vuelo y parámetros</span><span class="en">Flight planning and parameters</span></li>
-          <li><span class="es">Rutas con obstáculos</span><span class="en">Routes around obstacles</span></li>
-          <li><span class="es">Seguridad operacional</span><span class="en">Operational safety</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="block contact" id="contacto" aria-labelledby="t-contacto">
   <div class="wrap">
-    <h2 id="t-contacto"><span class="es">Contacto</span><span class="en">Contact</span></h2>
-    <p class="lead es">Si tenés una búsqueda en sistemas, soporte o infraestructura, escribime.</p>
-    <p class="lead en">If you're hiring for IT, support or infrastructure, send me an email.</p>
+    <h2 id="t-contacto" data-wp="pad"><span class="es">Contacto</span><span class="en">Contact</span></h2>
+    <p class="lead es">Si tenés una búsqueda en sistemas, soporte, infraestructura o desarrollo, escribime.</p>
+    <p class="lead en">If you're hiring for IT, support, infrastructure or software development, send me an email.</p>
     <a class="mail" id="mail" data-u="ignaciofacundobongiovanni" data-d="gmail.com" href="https://www.linkedin.com/in/ignacio-facundo-bongiovanni-90b50335b">
       <span class="es">Escribime por LinkedIn</span><span class="en">Message me on LinkedIn</span>
     </a>
     <ul class="links">
       <li><a href="https://www.linkedin.com/in/ignacio-facundo-bongiovanni-90b50335b">LinkedIn</a></li>
       <li><a href="https://github.com/IGNACIOBONGIOVANNI">GitHub</a></li>
+      <li><a href="assets/CV_IgnacioBongiovanni.pdf" download="CV_IgnacioBongiovanni.pdf"><span class="es">Descargar CV (PDF)</span><span class="en">Download CV (PDF, in Spanish)</span></a></li>
     </ul>
   </div>
 </section>
@@ -634,23 +889,45 @@ footer p { margin: 0; }
   </div>
 </footer>
 
+<svg class="flight" id="ruta-vuelo" aria-hidden="true" focusable="false">
+  <path class="plan"/>
+  <path class="flown"/>
+  <g class="wps"></g>
+  <ellipse class="shadow" rx="10" ry="4.5"/>
+  <g class="drone">
+    <g stroke="#1F2A24" stroke-width="1.6" fill="#FBFCFA">
+      <line x1="-8" y1="-8" x2="8" y2="8"/><line x1="8" y1="-8" x2="-8" y2="8"/>
+      <circle cx="-8" cy="-8" r="4.2"/><circle cx="8" cy="-8" r="4.2"/>
+      <circle cx="-8" cy="8" r="4.2"/><circle cx="8" cy="8" r="4.2"/>
+    </g>
+    <rect x="-4" y="-4" width="8" height="8" rx="2" fill="#1F2A24"/>
+  </g>
+</svg>
+
 <script>
 (function () {
   var root = document.documentElement;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var relayouts = [];
+  function onRelayout(fn) { relayouts.push(fn); }
+  function relayout() { relayouts.forEach(function (fn) { fn(); }); }
+
+  /* ---------- Idioma ---------- */
   var meta = {
     es: {
-      title: "Ignacio Facundo Bongiovanni | Sistemas, soporte e infraestructura",
-      desc: "Técnico en Informática y estudiante de Análisis Funcional de Sistemas en San Justo, Santa Fe. Soporte, redes, infraestructura y desarrollo de software.",
+      title: "Ignacio Facundo Bongiovanni | Sistemas, infraestructura y programación",
+      desc: "Técnico en Informática y estudiante de Análisis Funcional de Sistemas en San Justo, Santa Fe. Soporte, infraestructura y desarrollo de software con .NET, React y PostgreSQL.",
       map: "Vista aérea de un lote con una ruta de pulverización que esquiva un grupo de árboles",
       nav: "Secciones"
     },
     en: {
-      title: "Ignacio Facundo Bongiovanni | IT, support and infrastructure",
-      desc: "IT Technician and Systems Analysis student in San Justo, Santa Fe, Argentina. IT support, networking, infrastructure and software development.",
+      title: "Ignacio Facundo Bongiovanni | IT, infrastructure and software development",
+      desc: "IT Technician and Systems Analysis student in San Justo, Santa Fe, Argentina. IT support, infrastructure and software development with .NET, React and PostgreSQL.",
       map: "Aerial view of a field with a spraying route that steers around a group of trees",
       nav: "Sections"
     }
   };
+  var langListeners = [];
 
   function store(key, value) {
     try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch (e) { return null; }
@@ -669,22 +946,18 @@ footer p { margin: 0; }
     document.querySelectorAll("[data-alt-" + lang + "]").forEach(function (img) {
       img.alt = img.getAttribute("data-alt-" + lang);
     });
+    document.querySelectorAll("[data-aria-" + lang + "]").forEach(function (el) {
+      el.setAttribute("aria-label", el.getAttribute("data-aria-" + lang));
+    });
     document.querySelectorAll("[data-set-lang]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang));
     });
     if (save) store("lang", lang);
+    langListeners.forEach(function (fn) { fn(lang); });
+    relayout();
   }
 
-  var fromUrl = new URLSearchParams(location.search).get("lang");
-  var saved = store("lang");
-  var browser = (navigator.language || "es").toLowerCase().indexOf("es") === 0 ? "es" : "en";
-  setLang(fromUrl || saved || browser, false);
-
-  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
-    b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang"), true); });
-  });
-
-  // Mail armado en el navegador para que no quede en texto plano para los robots
+  /* ---------- Mail armado en el navegador, para que no quede en texto plano para los robots ---------- */
   var mail = document.getElementById("mail");
   if (mail) {
     var addr = mail.getAttribute("data-u") + "@" + mail.getAttribute("data-d");
@@ -693,18 +966,431 @@ footer p { margin: 0; }
     mail.append(mail.getAttribute("data-u"), document.createElement("wbr"), "@" + mail.getAttribute("data-d"));
   }
 
-  // Borde del encabezado al bajar
+  /* ---------- Borde del encabezado al bajar ---------- */
   var top = document.getElementById("top");
-  function onScroll() { top.classList.toggle("scrolled", window.scrollY > 8); }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  function onScrollTop() { top.classList.toggle("scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScrollTop, { passive: true });
+  onScrollTop();
 
-  // Sin animación: el dron queda al final de la ruta
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  /* ---------- Dron de la portada: sin animación, queda al final de la ruta ---------- */
+  if (reduceMotion.matches) {
     var anim = document.getElementById("vuelo");
     var dron = document.getElementById("dron");
     if (anim && dron) { anim.remove(); dron.setAttribute("transform", "translate(418 104)"); }
   }
+
+  /* ---------- Pestañas de código ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).classList.toggle("on", on);
+    });
+    if (focus) tab.focus();
+    relayout();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectTab(t, false); });
+    t.addEventListener("keydown", function (e) {
+      var j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;
+      if (j === null) return;
+      e.preventDefault();
+      selectTab(tabs[(j + tabs.length) % tabs.length], true);
+    });
+  });
+
+  /* ---------- Repetir la corrida del CI ---------- */
+  var term = document.getElementById("term");
+  var replay = document.getElementById("replay");
+  var finalRun = term ? term.innerHTML : "";
+  var RUN = [
+    { cmd: "$ dotnet test backend/tests/EstudioContable.Domain.Tests --no-build" },
+    { dim: "Test run for …/EstudioContable.Domain.Tests.dll (.NETCoreApp,Version=v10.0)" },
+    { dim: "A total of 1 test files matched the specified pattern." },
+    { wait: 700 },
+    { ok: "  - Failed:     0, Passed:   546, Skipped:     0, Total:   546, Duration: 229 ms - EstudioContable.Domain.Tests.dll (net10.0)" },
+    { blank: true },
+    { cmd: "$ dotnet test backend/tests/EstudioContable.IntegrationTests --no-build" },
+    { dim: "Test run for …/EstudioContable.IntegrationTests.dll (.NETCoreApp,Version=v10.0)" },
+    { dim: "A total of 1 test files matched the specified pattern." },
+    { wait: 1600 },
+    { ok: "  - Failed:     0, Passed:   477, Skipped:     0, Total:   477, Duration: 1 m 5 s - EstudioContable.IntegrationTests.dll (net10.0)" }
+  ];
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function span(cls, text) { var s = document.createElement("span"); s.className = cls; s.textContent = text; return s; }
+  async function playRun() {
+    if (reduceMotion.matches) { term.innerHTML = finalRun; return; }
+    replay.disabled = true;
+    term.setAttribute("aria-busy", "true");
+    term.textContent = "";
+    var cursor = span("cursor", "");
+    for (var i = 0; i < RUN.length; i++) {
+      var step = RUN[i];
+      if (step.cmd) {
+        var line = span("cmd", "");
+        term.append(line, cursor);
+        for (var c = 0; c < step.cmd.length; c++) { line.textContent += step.cmd[c]; await sleep(c < 2 ? 120 : 14); }
+        cursor.remove();
+        term.append("\n");
+        await sleep(220);
+      } else if (step.dim) {
+        term.append(span("dim", step.dim), "\n");
+        await sleep(160);
+      } else if (step.wait) {
+        var run = span("run", "");
+        term.append("\n", run);
+        var frames = ["Ejecutando tests", "Ejecutando tests.", "Ejecutando tests..", "Ejecutando tests..."];
+        if (root.lang === "en") frames = ["Running tests", "Running tests.", "Running tests..", "Running tests..."];
+        for (var t = 0, f = 0; t < step.wait; t += 180, f++) { run.textContent = frames[f % 4]; await sleep(180); }
+        run.remove();
+      } else if (step.ok) {
+        term.append(span("ok", "Passed!"), step.ok, "\n");
+        await sleep(200);
+      } else if (step.blank) {
+        term.append("\n");
+      }
+    }
+    term.innerHTML = finalRun;
+    term.removeAttribute("aria-busy");
+    replay.disabled = false;
+  }
+  if (term && replay) {
+    replay.hidden = false;
+    replay.addEventListener("click", playRun);
+  }
+
+  /* ---------- Generador de pisos de Brasa, pasado a JavaScript ---------- */
+  (function () {
+    var svg = document.getElementById("gen-map");
+    var btn = document.getElementById("gen-btn");
+    var seedOut = document.getElementById("gen-seed");
+    var box = document.getElementById("gen");
+    if (!svg || !btn) return;
+    var NS = "http://www.w3.org/2000/svg";
+    var KIND = { NORMAL: 0, START: 1, BOSS: 2, TREASURE: 3, SHOP: 4, SECRET: 5 };
+    var DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];           // arriba, derecha, abajo, izquierda
+    var P = { w: 9, h: 8, min: 8, max: 10, minBoss: 3, skip: 0.5 };  // valores por defecto de FloorParams
+    var current = null, currentSeed = 2026;
+
+    function makeRng(seed) {                                  // mulberry32
+      var a = seed >>> 0;
+      function randf() {
+        a = (a + 0x6D2B79F5) >>> 0;
+        var t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      }
+      return { randf: randf, randi: function (lo, hi) { return lo + Math.floor(randf() * (hi - lo + 1)); } };
+    }
+    function key(x, y) { return x + "," + y; }
+
+    function shuffled(items, rng) {                           // Fisher-Yates con el RNG del piso
+      var r = items.slice();
+      for (var i = r.length - 1; i > 0; i--) { var j = rng.randi(0, i); var s = r[i]; r[i] = r[j]; r[j] = s; }
+      return r;
+    }
+
+    function tryGenerate(rng, count) {
+      var slots = new Map();
+      var sx = Math.floor(P.w * 0.5), sy = Math.floor(P.h * 0.5);
+      var start = { x: sx, y: sy, kind: KIND.START, d: 0 };
+      slots.set(key(sx, sy), start);
+      function inside(x, y) { return x >= 0 && y >= 0 && x < P.w && y < P.h; }
+      function neighbors(x, y, includeSecret) {
+        var r = [];
+        for (var i = 0; i < 4; i++) {
+          var s = slots.get(key(x + DIRS[i][0], y + DIRS[i][1]));
+          if (s && (includeSecret !== false || s.kind !== KIND.SECRET)) r.push(s);
+        }
+        return r;
+      }
+      var queue = [start];
+      while (queue.length && slots.size < count) {
+        var cell = queue.shift();
+        var dirs = shuffled(DIRS, rng);
+        for (var i = 0; i < dirs.length; i++) {
+          var nx = cell.x + dirs[i][0], ny = cell.y + dirs[i][1];
+          if (slots.size >= count || !inside(nx, ny) || slots.has(key(nx, ny))) continue;
+          // Solo si su única vecina es la sala de la que sale: sin ciclos ni salas amontonadas.
+          if (neighbors(nx, ny).length > 1 || rng.randf() < P.skip) continue;
+          var room = { x: nx, y: ny, kind: KIND.NORMAL, d: 0 };
+          slots.set(key(nx, ny), room);
+          queue.push(room);
+        }
+      }
+      if (slots.size < count) return null;
+      var seen = new Set([key(sx, sy)]), q = [start];          // distancias desde el inicio (BFS)
+      while (q.length) {
+        var cur = q.shift();
+        neighbors(cur.x, cur.y, false).forEach(function (nb) {
+          var k = key(nb.x, nb.y);
+          if (!seen.has(k)) { seen.add(k); nb.d = cur.d + 1; q.push(nb); }
+        });
+      }
+      var dead = [];
+      slots.forEach(function (s) { if (s !== start && neighbors(s.x, s.y, false).length === 1) dead.push(s); });
+      if (dead.length < 3) return null;
+      var boss = dead[0];
+      dead.forEach(function (s) { if (s.d > boss.d) boss = s; });
+      if (boss.d < P.minBoss) return null;
+      boss.kind = KIND.BOSS;
+      dead.splice(dead.indexOf(boss), 1);
+      function take() { return dead.splice(rng.randi(0, dead.length - 1), 1)[0]; }
+      take().kind = KIND.TREASURE;
+      take().kind = KIND.SHOP;
+      var best = [], bestCount = 2;                           // secreta: celda vacía con más vecinas, sin tocar al jefe
+      for (var y = 0; y < P.h; y++) {
+        for (var x = 0; x < P.w; x++) {
+          if (slots.has(key(x, y))) continue;
+          var around = neighbors(x, y);
+          if (around.length < bestCount || around.indexOf(boss) >= 0) continue;
+          if (around.length > bestCount) { best = []; bestCount = around.length; }
+          best.push([x, y]);
+        }
+      }
+      if (!best.length) return null;
+      var sc = best[rng.randi(0, best.length - 1)];
+      var near = neighbors(sc[0], sc[1]).reduce(function (m, s) { return Math.min(m, s.d); }, Infinity);
+      var secret = { x: sc[0], y: sc[1], kind: KIND.SECRET, d: 1 + near };
+      slots.set(key(sc[0], sc[1]), secret);
+      return { slots: slots, boss: boss };
+    }
+
+    function generate(seed) {
+      var rng = makeRng(seed);
+      for (var attempt = 0; attempt < 500; attempt++) {
+        var layout = tryGenerate(rng, rng.randi(P.min, P.max));
+        if (layout) return layout;
+      }
+      return null;
+    }
+
+    function el(name, attrs) {
+      var e = document.createElementNS(NS, name);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      return e;
+    }
+
+    var FILL = { 0: "#3A3452", 1: "#F4F0E6", 2: "#E0663A", 3: "#F2C14E", 4: "#6CC08B", 5: "none" };
+    function glyph(kind) {
+      var c = "#15131C";
+      if (kind === KIND.START) return el("circle", { r: 3.2, fill: c });
+      if (kind === KIND.BOSS) return el("path", { d: "M-6 3.5 V-3 L-3 0 L0 -4.5 L3 0 L6 -3 V3.5 Z", fill: c });
+      if (kind === KIND.TREASURE) return el("path", { d: "M0 -5 L5 0 L0 5 L-5 0 Z", fill: c });
+      if (kind === KIND.SHOP || kind === KIND.SECRET) {
+        var t = el("text", { "text-anchor": "middle", "dominant-baseline": "central", "font-size": "12", "font-weight": "800", "font-family": "Archivo, sans-serif", fill: kind === KIND.SHOP ? c : "#A795E0" });
+        t.textContent = kind === KIND.SHOP ? "$" : "?";
+        return t;
+      }
+      return null;
+    }
+
+    function render(layout, animate) {
+      var C = 30, PAD = 6, W = P.w * C + PAD * 2, H = P.h * C + PAD * 2;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var dots = el("g", { fill: "#2A2638" });
+      for (var y = 0; y < P.h; y++) for (var x = 0; x < P.w; x++) {
+        dots.appendChild(el("circle", { cx: PAD + x * C + C / 2, cy: PAD + y * C + C / 2, r: 1.6 }));
+      }
+      svg.appendChild(dots);
+      var doors = el("g", {}), rooms = el("g", {});
+      var maxD = 0;
+      layout.slots.forEach(function (s) {
+        maxD = Math.max(maxD, s.d);
+        [[1, 0], [0, 1]].forEach(function (dir) {
+          var o = layout.slots.get(key(s.x + dir[0], s.y + dir[1]));
+          if (!o) return;
+          var secret = s.kind === KIND.SECRET || o.kind === KIND.SECRET;
+          var cx = PAD + s.x * C + C / 2 + dir[0] * C / 2, cy = PAD + s.y * C + C / 2 + dir[1] * C / 2;
+          var w = dir[0] ? 10 : 6, h = dir[0] ? 6 : 10;
+          var door = el("rect", { x: cx - w / 2, y: cy - h / 2, width: w, height: h, rx: 1.5, class: "door",
+            fill: secret ? "none" : "#7A719E", stroke: secret ? "#A795E0" : "none", "stroke-dasharray": secret ? "2 2" : "none" });
+          door.style.animationDelay = (Math.max(s.d, o.d) * 70 + 60) + "ms";
+          doors.appendChild(door);
+        });
+        // El <g> de afuera ubica la sala; el de adentro es el que se anima (una animación CSS pisaría el translate).
+        var pos = el("g", { transform: "translate(" + (PAD + s.x * C + C / 2) + " " + (PAD + s.y * C + C / 2) + ")" });
+        var g = el("g", { class: "room" });
+        var sq = el("rect", { x: -11, y: -11, width: 22, height: 22, rx: 4, fill: FILL[s.kind] });
+        if (s.kind === KIND.SECRET) { sq.setAttribute("stroke", "#A795E0"); sq.setAttribute("stroke-dasharray", "3 2.5"); sq.setAttribute("stroke-width", "1.5"); }
+        else if (s.kind === KIND.NORMAL) { sq.setAttribute("stroke", "#544C75"); sq.setAttribute("stroke-width", "1"); }
+        g.appendChild(sq);
+        var gl = glyph(s.kind);
+        if (gl) g.appendChild(gl);
+        g.style.animationDelay = (s.d * 70) + "ms";
+        pos.appendChild(g);
+        rooms.appendChild(pos);
+      });
+      svg.appendChild(doors);
+      svg.appendChild(rooms);
+      box.classList.remove("anim");
+      if (animate) { void box.offsetWidth; box.classList.add("anim"); }
+      describe();
+    }
+
+    function describe() {
+      if (!current) return;
+      var n = current.slots.size, d = current.boss.d;
+      svg.setAttribute("aria-label", root.lang === "en"
+        ? "Generated floor with " + n + " rooms. The boss is " + d + " steps from the start."
+        : "Piso generado con " + n + " salas. El jefe está a " + d + " pasos del inicio.");
+    }
+
+    function show(seed, animate) {
+      currentSeed = seed;
+      current = generate(seed);
+      seedOut.textContent = seed;
+      if (current) render(current, animate);
+    }
+
+    btn.addEventListener("click", function () { show(10000 + Math.floor(Math.random() * 90000), true); });
+    langListeners.push(describe);
+    show(currentSeed, false);
+  })();
+
+  /* ---------- Ruta de vuelo: el dron acompaña el recorrido de la página ---------- */
+  (function () {
+    var svg = document.getElementById("ruta-vuelo");
+    var mini = document.getElementById("mini");
+    if (!svg || !mini || !("getPointAtLength" in SVGPathElement.prototype)) return;
+    var NS = "http://www.w3.org/2000/svg";
+    var plan = svg.querySelector(".plan"), flown = svg.querySelector(".flown");
+    var wpsG = svg.querySelector(".wps"), drone = svg.querySelector(".drone"), shadow = svg.querySelector(".shadow");
+    var miniTicks = mini.querySelector(".mini-ticks");
+    var marks = Array.prototype.slice.call(document.querySelectorAll("[data-wp]"));
+    var S = { ys: [], total: 0, lut: [], wps: [], ticks: [], cx: 40, left: 0, mode: "" };
+    var AMP = 14, FOCUS = 0.42;
+
+    function docCenterY(el) { var r = el.getBoundingClientRect(); return r.top + window.scrollY + r.height / 2; }
+
+    function build() {
+      var wrap = document.querySelector(".hero .wrap");
+      var railX = wrap.getBoundingClientRect().left + window.scrollX - 12;
+      var wide = window.innerWidth >= 1240 && railX >= 40;
+      S.mode = wide ? "rail" : "mini";
+      root.classList.toggle("has-flight", wide);
+      root.classList.toggle("has-mini", !wide);
+      S.ys = marks.map(docCenterY);
+      if (wide) {
+        S.left = railX - S.cx;
+        svg.style.left = S.left + "px";
+        svg.style.height = (S.ys[S.ys.length - 1] + 40) + "px";
+        svg.setAttribute("width", "80");
+        svg.setAttribute("height", String(S.ys[S.ys.length - 1] + 40));
+        var cx = S.cx, d = "M" + cx + " " + S.ys[0];
+        for (var i = 1; i < S.ys.length; i++) {
+          var y0 = S.ys[i - 1], y1 = S.ys[i], dy = y1 - y0, s = (i % 2 ? 1 : -1) * AMP;
+          d += " C" + (cx + s) + " " + (y0 + dy * 0.35) + " " + (cx + s) + " " + (y0 + dy * 0.65) + " " + cx + " " + y1;
+        }
+        plan.setAttribute("d", d);
+        flown.setAttribute("d", d);
+        S.total = flown.getTotalLength();
+        flown.style.strokeDasharray = S.total + " " + S.total;
+        S.lut = [];
+        for (var l = 0; l < S.total; l += 6) S.lut.push([l, flown.getPointAtLength(l).y]);
+        S.lut.push([S.total, flown.getPointAtLength(S.total).y]);
+        while (wpsG.firstChild) wpsG.removeChild(wpsG.firstChild);
+        S.wps = S.ys.map(function (y, i) {
+          var last = marks[i].getAttribute("data-wp") === "pad";
+          var c = document.createElementNS(NS, "circle");
+          c.setAttribute("cx", cx); c.setAttribute("cy", y); c.setAttribute("r", last ? 10 : 5.5);
+          c.setAttribute("class", last ? "pad" : "wp");
+          wpsG.appendChild(c);
+          if (last) {
+            var h = document.createElementNS(NS, "text");
+            h.setAttribute("x", cx); h.setAttribute("y", y); h.setAttribute("class", "pad-h");
+            h.textContent = "H";
+            wpsG.appendChild(h);
+          }
+          return c;
+        });
+      } else {
+        miniTicks.textContent = "";
+        var span = S.ys[S.ys.length - 1] - S.ys[0] || 1;
+        S.ticks = S.ys.map(function (y) {
+          var t = document.createElement("i");
+          t.style.left = ((y - S.ys[0]) / span * 100) + "%";
+          miniTicks.appendChild(t);
+          return t;
+        });
+      }
+    }
+
+    function targetY() {
+      var vh = window.innerHeight, sy = window.scrollY;
+      var max = Math.max(1, root.scrollHeight - vh);
+      var y0 = S.ys[0], yN = S.ys[S.ys.length - 1];
+      var t = sy + vh * FOCUS;
+      var need = yN - (max + vh * FOCUS);                     // lo que falta para aterrizar al final de la página
+      if (need > 0) {
+        var from = Math.max(0, max - vh * 0.7);
+        if (sy > from) { var k = Math.min(1, (sy - from) / Math.max(1, max - from)); t += need * k * k * (3 - 2 * k); }
+      }
+      return Math.min(yN, Math.max(y0, t));
+    }
+
+    function lengthAtY(y) {
+      var lut = S.lut, lo = 0, hi = lut.length - 1;
+      if (y <= lut[0][1]) return 0;
+      if (y >= lut[hi][1]) return S.total;
+      while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (lut[mid][1] < y) lo = mid; else hi = mid; }
+      var a = lut[lo], b = lut[hi];
+      return a[0] + (b[0] - a[0]) * ((y - a[1]) / ((b[1] - a[1]) || 1));
+    }
+
+    function update() {
+      if (!S.ys.length) return;
+      var ty = targetY();
+      if (S.mode === "rail") {
+        var len = lengthAtY(ty);
+        var p = flown.getPointAtLength(len), q = flown.getPointAtLength(Math.min(S.total, len + 4));
+        var tilt = Math.max(-14, Math.min(14, (q.x - p.x) * 5));
+        drone.setAttribute("transform", "translate(" + p.x.toFixed(1) + " " + p.y.toFixed(1) + ") rotate(" + tilt.toFixed(1) + ")");
+        shadow.setAttribute("cx", (p.x + 6).toFixed(1));
+        shadow.setAttribute("cy", (p.y + 11).toFixed(1));
+        flown.style.strokeDashoffset = (S.total - len).toFixed(1);
+        S.wps.forEach(function (c, i) { c.classList.toggle("on", S.ys[i] <= p.y + 0.5); });
+      } else {
+        var y0 = S.ys[0], yN = S.ys[S.ys.length - 1];
+        var prog = (ty - y0) / ((yN - y0) || 1);
+        mini.style.setProperty("--p", (prog * 100).toFixed(2) + "%");
+        S.ticks.forEach(function (t, i) { t.classList.toggle("on", S.ys[i] <= ty + 0.5); });
+      }
+    }
+
+    var queued = false;
+    function schedule(rebuild) {
+      if (rebuild) schedule.rebuild = true;
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        if (schedule.rebuild) { schedule.rebuild = false; build(); }
+        update();
+      });
+    }
+    window.addEventListener("scroll", function () { schedule(false); }, { passive: true });
+    window.addEventListener("resize", function () { schedule(true); });
+    onRelayout(function () { schedule(true); });
+    if ("ResizeObserver" in window) new ResizeObserver(function () { schedule(true); }).observe(document.body);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { schedule(true); });
+    window.addEventListener("load", function () { schedule(true); });
+    schedule(true);
+  })();
+
+  /* ---------- Idioma inicial ---------- */
+  var fromUrl = new URLSearchParams(location.search).get("lang");
+  var saved = store("lang");
+  var browser = (navigator.language || "es").toLowerCase().indexOf("es") === 0 ? "es" : "en";
+  setLang(fromUrl || saved || browser, false);
+
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang"), true); });
+  });
 })();
 </script>
 </body>
