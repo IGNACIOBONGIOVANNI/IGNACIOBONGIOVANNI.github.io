@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WZRJfWvsnNCPcxzZwvyhovnZGqhZaC+8gPGPRbx6wTk=' 'sha256-wuRGn7lJ8ILbPcPO9jvBqLUuuicwFILy46wKawAoklk='; style-src 'sha256-FVgmPclBkFt6kYgAOl2EQ1vtk2T70n+wLUvxs2k2F5I='; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ignacio Facundo Bongiovanni | Sistemas, infraestructura y programación</title>
 <meta name="description" content="Técnico en Informática y estudiante de Análisis Funcional de Sistemas en San Justo, Santa Fe. Soporte, infraestructura y desarrollo de software con .NET, React y PostgreSQL.">
@@ -447,7 +448,7 @@ footer p { margin: 0; }
       <p class="pitch en">IT Technician and Systems Analysis student. I'm currently an infrastructure and monitoring intern at Agronorte, and I'm a certified agricultural drone operator. I'm based in San Justo, Santa Fe, Argentina.</p>
       <ul class="proof">
         <li><b><span class="es">1.500+</span><span class="en">1,500+</span></b><span class="es">tests automatizados en mis proyectos</span><span class="en">automated tests in my projects</span></li>
-        <li><b>100+</b><span class="es">alertas de monitoreo analizadas en Agronorte</span><span class="en">monitoring alerts reviewed at Agronorte</span></li>
+        <li><b>100+</b><span class="es">alertas analizadas en Agronorte</span><span class="en">alerts reviewed at Agronorte</span></li>
         <li><b>DJI Agras</b><span class="es">operador certificado de drones agrícolas</span><span class="en">certified agricultural drone operator</span></li>
       </ul>
       <div class="actions">
@@ -933,8 +934,11 @@ footer p { margin: 0; }
     try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch (e) { return null; }
   }
 
+  // Solo "es" o "en": con meta[lang] pasaban nombres como "__proto__" o "constructor".
+  function validLang(lang) { return lang === "es" || lang === "en" ? lang : null; }
+
   function setLang(lang, save) {
-    if (!meta[lang]) lang = "es";
+    lang = validLang(lang) || "es";
     root.lang = lang;
     document.title = meta[lang].title;
     var d = document.querySelector('meta[name="description"]');
@@ -1386,7 +1390,7 @@ footer p { margin: 0; }
   var fromUrl = new URLSearchParams(location.search).get("lang");
   var saved = store("lang");
   var browser = (navigator.language || "es").toLowerCase().indexOf("es") === 0 ? "es" : "en";
-  setLang(fromUrl || saved || browser, false);
+  setLang(validLang(fromUrl) || validLang(saved) || browser, false);
 
   document.querySelectorAll("[data-set-lang]").forEach(function (b) {
     b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang"), true); });
