@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ignacio Facundo Bongiovanni | Sistemas, soporte e infraestructura</title>
+<meta name="description" content="Técnico en Informática y estudiante de Análisis Funcional de Sistemas en San Justo, Santa Fe. Soporte, redes, infraestructura y desarrollo de software.">
+<link rel="canonical" href="https://ignaciobongiovanni.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ignaciobongiovanni.github.io/">
+<meta property="og:title" content="Ignacio Facundo Bongiovanni | Sistemas, soporte e infraestructura">
+<meta property="og:description" content="Técnico en Informática y estudiante de Análisis Funcional de Sistemas. Soporte, redes, infraestructura y desarrollo de software.">
+<meta property="og:image" content="https://ignaciobongiovanni.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/fonts/archivo.woff2") format("woff2-variations"), url("assets/fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #FBFCFA;
+  --field: #EEF2EA;
+  --rule: #D8DED3;
+  --ink: #1F2A24;
+  --muted: #56635A;
+  --crop: #2E6B47;
+  --crop-deep: #24563A;
+  --crop-soft: #DCE8DD;
+  --measure: 66ch;
+  --wrap: 70rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html[lang="es"] .en, html[lang="en"] .es { display: none !important; }
+
+a { color: var(--crop); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: var(--crop-deep); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--crop); outline-offset: 3px; border-radius: 3px; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+
+.skip {
+  position: absolute; left: var(--gutter); top: -3rem;
+  background: var(--ink); color: #fff; padding: 0.5rem 0.9rem; border-radius: 6px; z-index: 20;
+}
+.skip:focus { top: 0.75rem; }
+
+/* ---------- Encabezado ---------- */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(251, 252, 250, 0.94);
+  backdrop-filter: saturate(1.2) blur(6px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.top.scrolled { border-bottom-color: var(--rule); }
+.top .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 4rem; }
+.brand {
+  font-weight: 700; font-stretch: 112%; color: var(--ink); text-decoration: none;
+  letter-spacing: -0.01em; margin-right: auto; white-space: nowrap;
+}
+.brand:hover { color: var(--ink); }
+.nav { display: flex; gap: 1.4rem; }
+.nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+.nav a:hover { color: var(--ink); }
+
+.lang { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 2px; }
+.lang button {
+  font: inherit; font-size: 0.85rem; font-weight: 600; font-stretch: 105%;
+  border: 0; background: none; color: var(--muted); padding: 0.2rem 0.65rem; border-radius: 999px; cursor: pointer;
+}
+.lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+/* ---------- Portada ---------- */
+.hero { padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(3rem, 7vw, 5rem); }
+.hero .wrap {
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+}
+.hero h1 {
+  margin: 0 0 1.1rem;
+  font-size: clamp(2.6rem, 6.4vw, 4.75rem);
+  line-height: 0.98;
+  font-weight: 760;
+  font-stretch: 118%;
+  letter-spacing: -0.02em;
+}
+.hero h1 span { display: block; }
+.role {
+  margin: 0 0 1.4rem;
+  font-size: clamp(1.15rem, 1.9vw, 1.35rem);
+  font-weight: 560;
+  font-stretch: 104%;
+  line-height: 1.35;
+  max-width: 40ch;
+}
+.pitch { margin: 0 0 1.8rem; color: var(--muted); max-width: 54ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 600; font-stretch: 104%;
+  padding: 0.7rem 1.25rem; border-radius: 6px; border: 1.5px solid var(--crop); line-height: 1.2;
+}
+.btn.primary { background: var(--crop); color: #fff; }
+.btn.primary:hover { background: var(--crop-deep); border-color: var(--crop-deep); color: #fff; }
+.btn.ghost { color: var(--crop); background: transparent; }
+.btn.ghost:hover { background: var(--crop-soft); color: var(--crop-deep); }
+.avail { margin: 1.4rem 0 0; font-size: 0.95rem; color: var(--muted); }
+
+.map { margin: 0; }
+.map svg { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--rule); background: var(--field); }
+.map figcaption { margin-top: 0.7rem; font-size: 0.85rem; color: var(--muted); line-height: 1.45; max-width: 46ch; }
+
+.route { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 3.4s linear forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .route { animation: none; stroke-dashoffset: 0; } }
+
+/* ---------- Secciones ---------- */
+section.block { padding-block: clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--rule); }
+.block h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  font-weight: 720; font-stretch: 114%; letter-spacing: -0.015em; line-height: 1.1;
+}
+.block h2 + .timeline, .block h2 + .two { margin-top: clamp(1.75rem, 3.5vw, 2.5rem); }
+.lead { margin: 0 0 clamp(2rem, 4vw, 3rem); color: var(--muted); max-width: var(--measure); }
+h3 { font-size: 1.3rem; font-weight: 680; font-stretch: 108%; line-height: 1.25; margin: 0; letter-spacing: -0.005em; }
+
+/* Proyectos */
+.project {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start;
+}
+.project + .project { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+.project.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.project.flip .shot { order: 2; }
+.shot { margin: 0; position: sticky; top: 5.5rem; }
+.shot img { border-radius: 10px; border: 1px solid var(--rule); background: #fff; }
+.shot.pixel img { image-rendering: pixelated; background: #15131c; }
+.shot figcaption { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+.kind { margin: 0.35rem 0 1rem; color: var(--muted); font-size: 0.95rem; }
+.project p { margin: 0 0 1rem; }
+.project ul { margin: 0 0 1.2rem; padding-left: 1.1rem; }
+.project li { margin-bottom: 0.45rem; }
+.project li::marker { color: var(--crop); }
+.stack { font-size: 0.92rem; color: var(--muted); margin: 0 0 1.1rem; }
+.stack strong { color: var(--ink); font-weight: 600; }
+
+/* Experiencia: línea de tiempo */
+.timeline { list-style: none; margin: 0; padding: 0; max-width: 58rem; }
+.job { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 2rem; position: relative; padding-bottom: 2.4rem; }
+.job:last-child { padding-bottom: 0; }
+.job::before {
+  content: ""; position: absolute; left: calc(11rem + 0.95rem); top: 0.55rem; bottom: -0.2rem;
+  width: 1px; background: var(--rule);
+}
+.job:last-child::before { display: none; }
+.job .body { position: relative; padding-left: 1.6rem; }
+.job .body::before {
+  content: ""; position: absolute; left: -0.36rem; top: 0.48rem;
+  width: 0.62rem; height: 0.62rem; border-radius: 50%; background: var(--paper); border: 2px solid var(--crop);
+}
+.job.now .body::before { background: var(--crop); }
+.when { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; padding-top: 0.12rem; text-align: right; }
+.org { margin: 0.15rem 0 0.6rem; color: var(--crop-deep); font-weight: 600; font-stretch: 104%; }
+.job ul { margin: 0; padding-left: 1.1rem; list-style: disc; }
+.job li::marker { color: var(--crop); }
+.job li { margin-bottom: 0.35rem; max-width: var(--measure); }
+
+/* Formación y certificaciones */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4rem); }
+.two h3 { margin-bottom: 1.2rem; }
+.entries { list-style: none; margin: 0; padding: 0; }
+.entries li { padding-block: 1rem; border-top: 1px solid var(--rule); }
+.entries li:last-child { border-bottom: 1px solid var(--rule); }
+.entries b { display: block; font-weight: 620; font-stretch: 104%; line-height: 1.35; }
+.entries span.meta { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 0.2rem; }
+
+/* Habilidades */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
+.skills h3 { font-size: 1.1rem; margin-bottom: 0.7rem; }
+.skills ul { list-style: none; margin: 0; padding: 0; }
+.skills li { padding: 0.32rem 0; border-bottom: 1px dashed var(--rule); }
+
+/* Contacto */
+.contact { background: var(--field); }
+.mail {
+  display: inline-block; margin: 0.4rem 0 1.6rem;
+  font-size: clamp(1.3rem, 3.6vw, 2.5rem); font-weight: 680; font-stretch: 112%;
+  letter-spacing: -0.01em; line-height: 1.2; overflow-wrap: normal; color: var(--ink);
+  text-decoration-color: var(--crop); text-decoration-thickness: 3px; text-underline-offset: 0.2em;
+}
+.mail:hover { color: var(--crop-deep); }
+.links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; margin: 0; padding: 0; list-style: none; font-weight: 600; font-stretch: 104%; }
+
+footer { padding-block: 2rem; color: var(--muted); font-size: 0.875rem; }
+footer p { margin: 0; }
+
+/* ---------- Pantallas chicas ---------- */
+@media (max-width: 860px) {
+  .hero .wrap, .project, .project.flip, .two { grid-template-columns: minmax(0, 1fr); }
+  .project.flip .shot { order: 0; }
+  .shot { position: static; }
+  .skills { grid-template-columns: minmax(0, 1fr); }
+  .nav { display: none; }
+}
+@media (max-width: 620px) {
+  .job { grid-template-columns: minmax(0, 1fr); }
+  .job::before { left: 0; top: 0.55rem; }
+  .when { text-align: left; padding-left: 1.6rem; }
+  .job .body::before { left: -0.36rem; top: -1.38rem; }
+  .job .body { padding-left: 1.6rem; }
+}
+
+@media print {
+  .top, .lang, .skip, .map { display: none; }
+  section.block { border: 0; padding-block: 1.2rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido"><span class="es">Saltar al contenido</span><span class="en">Skip to content</span></a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Ignacio Bongiovanni</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#proyectos"><span class="es">Proyectos</span><span class="en">Projects</span></a>
+      <a href="#experiencia"><span class="es">Experiencia</span><span class="en">Experience</span></a>
+      <a href="#formacion"><span class="es">Formación</span><span class="en">Education</span></a>
+      <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="es" aria-pressed="true" lang="es" title="Español">ES</button>
+      <button type="button" data-set-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section class="hero" aria-labelledby="nombre">
+  <div class="wrap">
+    <div>
+      <h1 id="nombre"><span>Ignacio Facundo</span><span>Bongiovanni</span></h1>
+      <p class="role">
+        <span class="es">Técnico en Informática y estudiante de Análisis Funcional de Sistemas</span>
+        <span class="en">IT Technician and Systems Analysis student</span>
+      </p>
+      <p class="pitch es">Trabajo en soporte, redes e infraestructura, y desarrollo software de punta a punta. Hoy hago mi pasantía de infraestructura y monitoreo en Agronorte. Soy de San Justo, Santa Fe, y también estoy certificado como operador de drones agrícolas.</p>
+      <p class="pitch en">I work in IT support, networking and infrastructure, and I build software end to end. I'm currently an infrastructure and monitoring intern at Agronorte. I'm based in San Justo, Santa Fe, Argentina, and I'm also a certified agricultural drone operator.</p>
+      <div class="actions">
+        <a class="btn primary" href="#proyectos"><span class="es">Ver proyectos</span><span class="en">See projects</span></a>
+        <a class="btn ghost" href="#contacto"><span class="es">Escribirme</span><span class="en">Get in touch</span></a>
+      </div>
+      <p class="avail">
+        <span class="es">Disponibilidad inmediata, con movilidad en la región.</span>
+        <span class="en">Available now, with regional mobility.</span>
+      </p>
+    </div>
+
+    <figure class="map">
+      <svg viewBox="0 0 560 440" role="img" aria-labelledby="map-title">
+        <title id="map-title">Vista aérea de un lote con una ruta de pulverización que esquiva un grupo de árboles</title>
+        <defs>
+          <clipPath id="lote-clip"><path d="M110 82 L452 76 L458 362 L104 366 Z"/></clipPath>
+          <clipPath id="marco"><rect width="560" height="440" rx="14"/></clipPath>
+          <pattern id="surcos" width="8" height="8" patternUnits="userSpaceOnUse">
+            <line x1="4" y1="0" x2="4" y2="8" stroke="#C3D5BC" stroke-width="2"/>
+          </pattern>
+          <pattern id="surcos-h" width="10" height="10" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="5" x2="10" y2="5" stroke="#D3DECB" stroke-width="2"/>
+          </pattern>
+          <pattern id="rastrojo" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <line x1="0" y1="6" x2="12" y2="6" stroke="#DAD3BE" stroke-width="1.5"/>
+          </pattern>
+        </defs>
+        <g clip-path="url(#marco)">
+          <rect width="560" height="440" fill="#EEF2EA"/>
+          <!-- lotes vecinos -->
+          <path d="M0 0 H92 L86 440 H0 Z" fill="#E3EBDC"/>
+          <path d="M0 0 H92 L86 440 H0 Z" fill="url(#surcos-h)"/>
+          <path d="M92 0 H560 V58 L96 66 Z" fill="#ECE8DA"/>
+          <path d="M92 0 H560 V58 L96 66 Z" fill="url(#rastrojo)"/>
+          <path d="M474 66 L560 64 V440 H480 Z" fill="#DFE9DA"/>
+          <!-- camino rural -->
+          <path d="M-10 404 C 150 396, 380 394, 570 386" fill="none" stroke="#DCD5C3" stroke-width="12" stroke-linecap="round"/>
+          <g fill="#9DB596">
+            <circle cx="44" cy="420" r="7"/><circle cx="210" cy="420" r="6"/><circle cx="410" cy="414" r="7"/><circle cx="520" cy="410" r="6"/>
+          </g>
+          <!-- lote principal -->
+          <path d="M110 82 L452 76 L458 362 L104 366 Z" fill="#E6EEE0"/>
+          <rect x="100" y="70" width="362" height="300" fill="url(#surcos)" clip-path="url(#lote-clip)"/>
+          <path d="M110 82 L452 76 L458 362 L104 366 Z" fill="none" stroke="#9DB596" stroke-width="1.5"/>
+          <!-- obstáculo: monte de árboles con su zona de seguridad -->
+          <circle cx="330" cy="300" r="34" fill="none" stroke="#2E6B47" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.7"/>
+          <circle cx="318" cy="304" r="13" fill="#7E9C78"/>
+          <circle cx="340" cy="294" r="15" fill="#6E8F69"/>
+          <circle cx="336" cy="314" r="11" fill="#86A37F"/>
+          <!-- ruta de vuelo -->
+          <path id="ruta" class="route" pathLength="1" fill="none" stroke="#2E6B47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M132 104 V336 A13 13 0 0 0 158 336 V104 A13 13 0 0 1 184 104 V336 A13 13 0 0 0 210 336 V104 A13 13 0 0 1 236 104 V336 A13 13 0 0 0 262 336 V104 A13 13 0 0 1 288 104 V256 A13 13 0 0 0 314 256 V104 A13 13 0 0 1 340 104 V256 A13 13 0 0 0 366 256 V104 A13 13 0 0 1 392 104 V336 A13 13 0 0 0 418 336 V104"/>
+          <circle cx="132" cy="104" r="5" fill="#FBFCFA" stroke="#2E6B47" stroke-width="2"/>
+          <!-- dron -->
+          <g id="dron">
+            <animateMotion id="vuelo" dur="3.4s" fill="freeze" calcMode="paced" begin="0s"><mpath href="#ruta"/></animateMotion>
+            <g stroke="#1F2A24" stroke-width="1.6" fill="#FBFCFA">
+              <line x1="-8" y1="-8" x2="8" y2="8"/><line x1="8" y1="-8" x2="-8" y2="8"/>
+              <circle cx="-8" cy="-8" r="4.2"/><circle cx="8" cy="-8" r="4.2"/>
+              <circle cx="-8" cy="8" r="4.2"/><circle cx="8" cy="8" r="4.2"/>
+            </g>
+            <rect x="-4" y="-4" width="8" height="8" rx="2" fill="#1F2A24"/>
+          </g>
+          <!-- norte -->
+          <g transform="translate(528 34)" fill="#56635A">
+            <path d="M0 -12 L6 4 L0 0 L-6 4 Z"/>
+            <text y="18" text-anchor="middle" font-family="Archivo, sans-serif" font-size="11" font-weight="600">N</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>
+        <span class="es">Una ruta de pulverización que esquiva obstáculos, como la que planificamos en la práctica con un DJI Agras T100.</span>
+        <span class="en">A spraying route that steers around obstacles, like the one we planned during hands-on training with a DJI Agras T100.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" id="proyectos" aria-labelledby="t-proyectos">
+  <div class="wrap">
+    <h2 id="t-proyectos"><span class="es">Proyectos</span><span class="en">Projects</span></h2>
+    <p class="lead es">Tres proyectos propios, con el código abierto en GitHub.</p>
+    <p class="lead en">Three personal projects, with the source code on GitHub.</p>
+
+    <article class="project">
+      <figure class="shot">
+        <picture>
+          <source srcset="assets/gymstudio-tablero.png" media="(prefers-reduced-motion: reduce)">
+          <img src="assets/gymstudio-recorrido.gif" width="1000" height="562" loading="lazy"
+            alt="Recorrido por GymStudio ERP: resumen del mes, calendario de entrenadores, balance general, control de integridad y tablero de gestión"
+            data-alt-es="Recorrido por GymStudio ERP: resumen del mes, calendario de entrenadores, balance general, control de integridad y tablero de gestión"
+            data-alt-en="Tour of GymStudio ERP: monthly summary, trainer calendar, balance sheet, integrity checks and management dashboard">
+        </picture>
+        <figcaption>
+          <span class="es">Con datos de prueba, sacado del video de demostración.</span>
+          <span class="en">With sample data, taken from the demo video.</span>
+        </figcaption>
+      </figure>
+      <div>
+        <h3>GymStudio ERP</h3>
+        <p class="kind es">Sistema de gestión y contabilidad para gimnasios. Proyecto propio, 2026.</p>
+        <p class="kind en">Management and accounting system for gyms. Personal project, 2026.</p>
+        <p class="es">Administra todo el gimnasio: socios, planes, cuotas, rutinas, entrenadores y calendario. Cada venta, compra y anulación genera su asiento contable por partida doble.</p>
+        <p class="en">It runs the whole gym: members, plans, fees, workout routines, trainers and schedules. Every sale, purchase and cancellation creates its double-entry accounting record.</p>
+        <ul class="es">
+          <li>Libro Diario, Mayor, Balance, IVA, Caja, Banco y Stock, con 16 controles automáticos de integridad.</li>
+          <li>Tablero de gestión con 15 indicadores, simulador y exportación a PDF y Excel.</li>
+          <li>Seguridad: JWT, roles validados en el servidor, contraseñas con PBKDF2, límite de intentos y auditoría.</li>
+          <li>Más de 500 tests automatizados contra PostgreSQL real. Lo presenté en cuatro materias de la carrera y en la 1.ª Maratón de Programación de San Justo.</li>
+        </ul>
+        <ul class="en">
+          <li>General journal, ledger, balance sheet, VAT, cash, bank and inventory, with 16 automatic integrity checks.</li>
+          <li>Management dashboard with 15 indicators, a simulator and PDF and Excel export.</li>
+          <li>Security: JWT, server-side role checks, PBKDF2 password hashing, login rate limiting and an audit log.</li>
+          <li>Over 500 automated tests against a real PostgreSQL database. I presented it in four courses of my degree and at San Justo's first Programming Marathon.</li>
+        </ul>
+        <p class="stack"><strong><span class="es">Tecnologías:</span><span class="en">Stack:</span></strong> .NET 10 (C#), React 19, TypeScript, PostgreSQL, Entity Framework Core, Docker.</p>
+        <a href="https://github.com/IGNACIOBONGIOVANNI/gymstudio-erp"><span class="es">Ver el código en GitHub</span><span class="en">View the code on GitHub</span></a>
+      </div>
+    </article>
+
+    <article class="project flip">
+      <figure class="shot pixel">
+        <img src="assets/brasa-capturas.png" width="1292" height="732" loading="lazy"
+          alt="Cuatro capturas de Brasa: la pelea contra el Deshollinador, la tienda, el jefe Campanario y la boca del Cenicero"
+          data-alt-es="Cuatro capturas de Brasa: la pelea contra el Deshollinador, la tienda, el jefe Campanario y la boca del Cenicero"
+          data-alt-en="Four screenshots of Brasa: the Deshollinador boss fight, the shop, the Campanario boss and the entrance to the Cenicero">
+        <figcaption>
+          <span class="es">Capturas del juego.</span>
+          <span class="en">In-game screenshots.</span>
+        </figcaption>
+      </figure>
+      <div>
+        <h3>Brasa</h3>
+        <p class="kind es">Roguelite de acción en 2D, hecho en Godot 4. Proyecto personal en desarrollo.</p>
+        <p class="kind en">2D action roguelite made in Godot 4. Personal project in progress.</p>
+        <p class="es">Un juego de disparos con vista desde arriba, que se juega por salas, con jefes y mucho bullet hell. Brasa, la última chispa de la Fragua Madre, baja a buscar el fuego.</p>
+        <p class="en">A top-down shooter played room by room, with bosses and plenty of bullet hell. Brasa, the last spark of the Mother Forge, goes down to find the fire.</p>
+        <ul class="es">
+          <li>Dos capítulos de cuatro pisos generados proceduralmente, con más de 100 diseños de sala, jefes, 10 armas y 39 objetos.</li>
+          <li>Todo el contenido es original: los gráficos se dibujan por código y la música chiptune también se genera por código.</li>
+          <li>Más de 500 tests automatizados con GUT.</li>
+        </ul>
+        <ul class="en">
+          <li>Two chapters of four procedurally generated floors, with over 100 room layouts, bosses, 10 weapons and 39 items.</li>
+          <li>All content is original: the graphics are drawn in code and the chiptune music is generated in code too.</li>
+          <li>Over 500 automated tests with GUT.</li>
+        </ul>
+        <p class="stack"><strong><span class="es">Tecnologías:</span><span class="en">Stack:</span></strong> Godot 4.7, GDScript <span class="es">tipado</span><span class="en">(typed)</span>, GUT.</p>
+        <a href="https://github.com/IGNACIOBONGIOVANNI/brasa"><span class="es">Ver el código en GitHub</span><span class="en">View the code on GitHub</span></a>
+      </div>
+    </article>
+    <article class="project">
+      <figure class="shot">
+        <img src="assets/gympro-calendario.png" width="1131" height="700" loading="lazy"
+          alt="Calendario semanal de GymPro con clases funcionales y turnos de clientes"
+          data-alt-es="Calendario semanal de GymPro con clases funcionales y turnos de clientes"
+          data-alt-en="GymPro weekly schedule with group classes and client sessions">
+        <figcaption>
+          <span class="es">Calendario semanal, con datos de prueba.</span>
+          <span class="en">Weekly schedule, with sample data.</span>
+        </figcaption>
+      </figure>
+      <div>
+        <h3>GymPro</h3>
+        <p class="kind es">Aplicación de escritorio para entrenadores personales. Proyecto propio, 2025.</p>
+        <p class="kind en">Desktop app for personal trainers. Personal project, 2025.</p>
+        <p class="es">Mi primer sistema de gestión: clientes con cálculo de IMC, rutinas por cliente y un calendario semanal de clases por sede.</p>
+        <p class="en">My first management system: clients with BMI calculation, routines for each client and a weekly class schedule by location.</p>
+        <ul class="es">
+          <li>Inicio de sesión con roles de administrador y entrenador.</li>
+          <li>Exporta rutinas y el calendario a Excel y PDF, e importa rutinas desde un PDF.</li>
+          <li>Organizado en modelos, vistas y controladores, con los datos en archivos JSON.</li>
+        </ul>
+        <ul class="en">
+          <li>Login with admin and trainer roles.</li>
+          <li>Exports routines and the schedule to Excel and PDF, and imports routines from a PDF.</li>
+          <li>Organized into models, views and controllers, with data stored in JSON files.</li>
+        </ul>
+        <p class="stack"><strong><span class="es">Tecnologías:</span><span class="en">Stack:</span></strong> Python, Tkinter, openpyxl, reportlab, pdfplumber.</p>
+        <a href="https://github.com/IGNACIOBONGIOVANNI/gympro-python"><span class="es">Ver el código en GitHub</span><span class="en">View the code on GitHub</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="block" id="experiencia" aria-labelledby="t-experiencia">
+  <div class="wrap">
+    <h2 id="t-experiencia"><span class="es">Experiencia</span><span class="en">Experience</span></h2>
+
+    <ol class="timeline">
+      <li class="job now">
+        <div class="when"><span class="es">Oct. 2026 – hoy</span><span class="en">Oct 2026 – present</span></div>
+        <div class="body">
+          <h3><span class="es">Pasantía técnica en infraestructura y redes</span><span class="en">Infrastructure and networking intern</span></h3>
+          <p class="org">Agronorte</p>
+          <ul class="es">
+            <li>Monitoreo de red y servidores con Zabbix 7.4: carga de hosts, escenarios web para verificar servicios y mejoras en los mapas de red por sucursal.</li>
+            <li>Análisis de más de 100 alertas abiertas, clasificadas por categoría, sucursal y prioridad, con causa probable y acciones para reducir el ruido.</li>
+            <li>Gestión de activos y licencias en iTop: importación de 300 dispositivos móviles, depuración de duplicados y control de vencimientos.</li>
+            <li>Integración de Proxmox VE con iTop para mantener al día el inventario de máquinas virtuales (en curso).</li>
+          </ul>
+          <ul class="en">
+            <li>Network and server monitoring with Zabbix 7.4: adding hosts, building web scenarios to check services and improving network maps for each branch.</li>
+            <li>Review of over 100 open alerts, sorted by category, branch and priority, with likely cause and actions to cut alert noise.</li>
+            <li>Asset and license management in iTop: imported 300 mobile devices, cleaned up duplicates and tracked expiry dates.</li>
+            <li>Integrating Proxmox VE with iTop to keep the virtual machine inventory up to date (in progress).</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job">
+        <div class="when"><span class="es">Oct. – dic. 2025</span><span class="en">Oct – Dec 2025</span></div>
+        <div class="body">
+          <h3><span class="es">Analista técnico y soporte operativo</span><span class="en">Technical analyst and IT support</span></h3>
+          <p class="org">Foro Productivo</p>
+          <ul class="es">
+            <li>Reacondicionamiento de 12 PCs: relevamiento del hardware e instalación y configuración de Windows 10 y Microsoft Office.</li>
+            <li>Diagnóstico de problemas de conectividad con ping y pruebas básicas de red.</li>
+          </ul>
+          <ul class="en">
+            <li>Refurbished 12 PCs: assessed the hardware and installed and set up Windows 10 and Microsoft Office.</li>
+            <li>Troubleshot connectivity problems with ping and basic network tests.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job">
+        <div class="when"><span class="es">Mar. 2023 – jun. 2024</span><span class="en">Mar 2023 – Jun 2024</span></div>
+        <div class="body">
+          <h3><span class="es">Atención al cliente y ventas</span><span class="en">Customer service and sales</span></h3>
+          <p class="org">YPF Mazzon y Asociados</p>
+          <ul class="es"><li>Atención al público, venta de productos e insumos y manejo de caja.</li></ul>
+          <ul class="en"><li>Served customers, sold products and supplies and handled the cash register.</li></ul>
+        </div>
+      </li>
+      <li class="job">
+        <div class="when"><span class="es">Jun. – sep. 2022</span><span class="en">Jun – Sep 2022</span></div>
+        <div class="body">
+          <h3><span class="es">Pasantía técnica en infraestructura y redes</span><span class="en">Infrastructure and networking intern</span></h3>
+          <p class="org"><span class="es">Municipalidad de San Justo</span><span class="en">San Justo City Hall</span></p>
+          <ul class="es"><li>Mantenimiento básico de infraestructura, soporte técnico y asistencia a usuarios.</li></ul>
+          <ul class="en"><li>Basic infrastructure maintenance, technical support and user assistance.</li></ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="formacion" aria-labelledby="t-formacion">
+  <div class="wrap">
+    <h2 id="t-formacion"><span class="es">Formación y certificaciones</span><span class="en">Education and certifications</span></h2>
+    <div class="two">
+      <div>
+        <h3><span class="es">Formación</span><span class="en">Education</span></h3>
+        <ul class="entries">
+          <li>
+            <b><span class="es">Tecnicatura Superior en Análisis Funcional de Sistemas Informáticos</span><span class="en">Associate degree in Functional Systems Analysis</span></b>
+            <span class="meta"><span class="es">Escuela Superior de Comercio N.° 45 "Dr. José Roberto González". En curso, 3.er año.</span><span class="en">Escuela Superior de Comercio No. 45 "Dr. José Roberto González". In progress, 3rd year.</span></span>
+          </li>
+          <li>
+            <b><span class="es">Técnico en Informática Profesional y Personal</span><span class="en">IT Technician (secondary technical degree)</span></b>
+            <span class="meta"><span class="es">Escuela de Educación Técnica Profesional N.° 277. 2017 – 2022.</span><span class="en">Escuela de Educación Técnica Profesional No. 277. 2017 – 2022.</span></span>
+          </li>
+          <li>
+            <b><span class="es">Inglés</span><span class="en">English</span></b>
+            <span class="meta"><span class="es">Nivel intermedio (B1).</span><span class="en">Intermediate (B1).</span></span>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h3><span class="es">Certificaciones</span><span class="en">Certifications</span></h3>
+        <ul class="entries">
+          <li>
+            <b><span class="es">Operador certificado DJI Academy en drones agrícolas</span><span class="en">DJI Academy certified agricultural drone operator</span></b>
+            <span class="meta"><span class="es">DJI Agras T55, T70P y T100: plan de vuelo, parámetros y seguridad operacional. Noviembre de 2026.</span><span class="en">DJI Agras T55, T70P and T100: flight planning, parameters and operational safety. November 2026.</span></span>
+          </li>
+          <li>
+            <b><span class="es">1.ª Maratón de Programación</span><span class="en">1st Programming Marathon</span></b>
+            <span class="meta"><span class="es">Escuela Municipal de Robótica de San Justo. Participé presentando GymStudio ERP. 2026.</span><span class="en">San Justo Municipal Robotics School. I took part presenting GymStudio ERP. 2026.</span></span>
+          </li>
+          <li>
+            <b>Yo puedo programar</b>
+            <span class="meta"><span class="es">Junior Achievement y Microsoft. Programación y desarrollo web. 2022.</span><span class="en">Junior Achievement and Microsoft. Programming and web development. 2022.</span></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="habilidades" aria-labelledby="t-habilidades">
+  <div class="wrap">
+    <h2 id="t-habilidades"><span class="es">Herramientas que uso</span><span class="en">Tools I use</span></h2>
+    <p class="lead es">Las que usé en el trabajo, en la carrera o en mis proyectos.</p>
+    <p class="lead en">The ones I've used at work, in my studies or in my own projects.</p>
+    <div class="skills">
+      <div>
+        <h3><span class="es">Desarrollo</span><span class="en">Development</span></h3>
+        <ul>
+          <li>C# y .NET, API REST</li>
+          <li>Entity Framework Core</li>
+          <li>React, TypeScript, Tailwind CSS</li>
+          <li>SQL y PostgreSQL</li>
+          <li><span class="es">Python y Tkinter</span><span class="en">Python and Tkinter</span></li>
+          <li>Git y GitHub</li>
+          <li>Docker</li>
+          <li><span class="es">Tests automatizados (xUnit, GUT)</span><span class="en">Automated testing (xUnit, GUT)</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span class="es">Infraestructura y soporte</span><span class="en">Infrastructure and support</span></h3>
+        <ul>
+          <li><span class="es">Zabbix (monitoreo)</span><span class="en">Zabbix (monitoring)</span></li>
+          <li><span class="es">iTop (activos y licencias)</span><span class="en">iTop (assets and licenses)</span></li>
+          <li>Proxmox VE</li>
+          <li><span class="es">Redes y diagnóstico de conectividad</span><span class="en">Networking and connectivity troubleshooting</span></li>
+          <li>Cisco Packet Tracer</li>
+          <li><span class="es">Armado y reacondicionamiento de PCs</span><span class="en">PC assembly and refurbishing</span></li>
+          <li>Windows y Microsoft Office</li>
+          <li><span class="es">Soporte a usuarios y documentación</span><span class="en">User support and documentation</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span class="es">Drones agrícolas</span><span class="en">Agricultural drones</span></h3>
+        <ul>
+          <li>DJI Agras T55, T70P, T100</li>
+          <li><span class="es">Planificación de vuelo y parámetros</span><span class="en">Flight planning and parameters</span></li>
+          <li><span class="es">Rutas con obstáculos</span><span class="en">Routes around obstacles</span></li>
+          <li><span class="es">Seguridad operacional</span><span class="en">Operational safety</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block contact" id="contacto" aria-labelledby="t-contacto">
+  <div class="wrap">
+    <h2 id="t-contacto"><span class="es">Contacto</span><span class="en">Contact</span></h2>
+    <p class="lead es">Si tenés una búsqueda en sistemas, soporte o infraestructura, escribime.</p>
+    <p class="lead en">If you're hiring for IT, support or infrastructure, send me an email.</p>
+    <a class="mail" id="mail" data-u="ignaciofacundobongiovanni" data-d="gmail.com" href="https://www.linkedin.com/in/ignacio-facundo-bongiovanni-90b50335b">
+      <span class="es">Escribime por LinkedIn</span><span class="en">Message me on LinkedIn</span>
+    </a>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/ignacio-facundo-bongiovanni-90b50335b">LinkedIn</a></li>
+      <li><a href="https://github.com/IGNACIOBONGIOVANNI">GitHub</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Ignacio Facundo Bongiovanni. San Justo, Santa Fe, Argentina.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var meta = {
+    es: {
+      title: "Ignacio Facundo Bongiovanni | Sistemas, soporte e infraestructura",
+      desc: "Técnico en Informática y estudiante de Análisis Funcional de Sistemas en San Justo, Santa Fe. Soporte, redes, infraestructura y desarrollo de software.",
+      map: "Vista aérea de un lote con una ruta de pulverización que esquiva un grupo de árboles",
+      nav: "Secciones"
+    },
+    en: {
+      title: "Ignacio Facundo Bongiovanni | IT, support and infrastructure",
+      desc: "IT Technician and Systems Analysis student in San Justo, Santa Fe, Argentina. IT support, networking, infrastructure and software development.",
+      map: "Aerial view of a field with a spraying route that steers around a group of trees",
+      nav: "Sections"
+    }
+  };
+
+  function store(key, value) {
+    try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch (e) { return null; }
+  }
+
+  function setLang(lang, save) {
+    if (!meta[lang]) lang = "es";
+    root.lang = lang;
+    document.title = meta[lang].title;
+    var d = document.querySelector('meta[name="description"]');
+    if (d) d.setAttribute("content", meta[lang].desc);
+    var mt = document.getElementById("map-title");
+    if (mt) mt.textContent = meta[lang].map;
+    var nav = document.querySelector(".nav");
+    if (nav) nav.setAttribute("aria-label", meta[lang].nav);
+    document.querySelectorAll("[data-alt-" + lang + "]").forEach(function (img) {
+      img.alt = img.getAttribute("data-alt-" + lang);
+    });
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang));
+    });
+    if (save) store("lang", lang);
+  }
+
+  var fromUrl = new URLSearchParams(location.search).get("lang");
+  var saved = store("lang");
+  var browser = (navigator.language || "es").toLowerCase().indexOf("es") === 0 ? "es" : "en";
+  setLang(fromUrl || saved || browser, false);
+
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang"), true); });
+  });
+
+  // Mail armado en el navegador para que no quede en texto plano para los robots
+  var mail = document.getElementById("mail");
+  if (mail) {
+    var addr = mail.getAttribute("data-u") + "@" + mail.getAttribute("data-d");
+    mail.href = "mailto:" + addr;
+    mail.textContent = "";
+    mail.append(mail.getAttribute("data-u"), document.createElement("wbr"), "@" + mail.getAttribute("data-d"));
+  }
+
+  // Borde del encabezado al bajar
+  var top = document.getElementById("top");
+  function onScroll() { top.classList.toggle("scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Sin animación: el dron queda al final de la ruta
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var anim = document.getElementById("vuelo");
+    var dron = document.getElementById("dron");
+    if (anim && dron) { anim.remove(); dron.setAttribute("transform", "translate(418 104)"); }
+  }
+})();
+</script>
+</body>
+</html>
